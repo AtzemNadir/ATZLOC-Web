@@ -23,6 +23,8 @@ jobs:
         run: python3 tools/check_data.py development.json
       - name: Generated Hungarian page is up to date
         run: node tools/build_hu.mjs --check
+      - name: Worker locale tests
+        run: node tests/worker_test.mjs
       - name: Sitemap and structured data parse
         run: |
           python3 -c "import xml.dom.minidom; xml.dom.minidom.parse('sitemap.xml')"
@@ -59,9 +61,9 @@ jobs:
       - name: Smoke test live site
         run: |
           sleep 10
-          for u in https://atzloc.com/ https://atzloc.com/hu/ https://atzloc.com/development.json https://atzloc.com/sitemap.xml; do
+          for u in https://atzloc.com/ https://atzloc.com/hu/ https://atzloc.com/development.json https://atzloc.com/sitemap.xml https://atzloc.com/api/locale; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (atzloc-ci)' "$u"); echo "$u $code"; test "$code" = 200
           done
-          for u in https://atzloc.com/nincs-ilyen-oldal https://atzloc.com/wrangler.jsonc https://atzloc.com/tools/build_dist.sh https://atzloc.com/README.md; do
+          for u in https://atzloc.com/nincs-ilyen-oldal https://atzloc.com/wrangler.jsonc https://atzloc.com/worker.js https://atzloc.com/tools/build_dist.sh https://atzloc.com/README.md; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (atzloc-ci)' "$u"); echo "$u $code"; test "$code" = 404
           done
