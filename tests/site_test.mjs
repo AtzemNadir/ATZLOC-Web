@@ -191,6 +191,22 @@ try {
   check("EN -> HU switch moves URL to /hu/", enToHu[0] === "hu" && enToHu[1] === "/hu/", JSON.stringify(enToHu));
   await evaluate(`localStorage.removeItem('atzloc-language')`);
 
+  // Pre-rendered development content: present in the raw HTML (crawlable without JS) and identical to the JS render
+  for (const [path, lng] of [["", "en"], ["hu/", "hu"]]) {
+    // store the language without letting the page re-save it (a stored "hu" moves / to /hu/), then load the page
+    await send("Page.navigate", { url: base + "404.html" }); await sleep(300);
+    await evaluate(`localStorage.setItem('atzloc-language','${lng}')`);
+    await send("Page.navigate", { url: base + path }); await sleep(900);
+    const pre = await evaluate(`fetch(location.pathname, { cache: "no-store" }).then(r => r.text()).then(t => {
+      const doc = new DOMParser().parseFromString(t, "text/html");
+      const ids = ["roadmap-list", "devlog-list", "devlog-archive-list", "devlog-archive-count", "current-title", "current-desc", "current-updated"];
+      return { lang: document.documentElement.lang, items: doc.querySelectorAll("#roadmap-list li").length, logs: doc.querySelectorAll("#devlog-list li, #devlog-archive-list li").length,
+        updatedHidden: doc.querySelector(".current-meta").hidden, diff: ids.filter(id => doc.getElementById(id).innerHTML !== document.getElementById(id).innerHTML) };
+    })`);
+    check(`${lng}: roadmap/devlog pre-rendered in raw HTML`, pre.lang === lng && pre.items === DATA.roadmap.length && pre.logs === DATA.devlog.length && !pre.updatedHidden, JSON.stringify(pre));
+    check(`${lng}: pre-rendered markup matches the JS render`, pre.diff.length === 0, pre.diff.join(","));
+  }
+
   // Network: only same-origin requests, no third-party/analytics
   const foreign = [...new Set(requests.filter(u => !u.startsWith(base) && !u.startsWith("data:") && u !== "about:blank"))];
   check("no third-party network requests", foreign.length === 0, foreign.join(","));
