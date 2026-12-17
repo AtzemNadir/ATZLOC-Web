@@ -105,7 +105,7 @@ function loadDevelopment(){
  .then(d=>{devData=d;devFailed=false;}).catch(()=>{devData=null;devFailed=true;}).finally(renderDevelopment);
 }
 const pageLang=document.documentElement.lang==='hu'?'hu':'en';
-lang=pageLang;if(pageLang==='en'){try{lang=localStorage.getItem('atzloc-language')==='hu'?'hu':'en';}catch{}}
+lang=pageLang;if(pageLang==='en'){try{const saved=localStorage.getItem('atzloc-language');const cookieLang=(document.cookie.match(/(?:^|;\s*)atzloc_lang=(en|hu)(?:;|$)/)||[])[1];const picked=saved||cookieLang;if(picked==='hu'||picked==='en')lang=picked;else{const langs=navigator.languages||[navigator.language||'en'];if(langs.some(v=>/^hu\b/i.test(String(v))))lang='hu';}}catch{}}
 function selectStep(index,focus=false){
  active=index;const tabs=[...document.querySelectorAll('[data-step]')];tabs.forEach((t,i)=>{t.classList.toggle('active',i===index);t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
  const info=steps[index], img=document.querySelector('#workflow-image'), cap=document.querySelector('#workflow-caption');
@@ -139,7 +139,7 @@ function setLanguage(l){
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
  const path=l==='hu'?'/hu/':'/';if(location.pathname!==path){try{history.replaceState(null,'',path+location.search+location.hash);}catch{}}
  const canon=document.querySelector('link[rel=canonical]');if(canon)canon.href='https://atzloc.com'+path;
- try{localStorage.setItem('atzloc-language',l);}catch{}renderContactCopyStatus();selectStep(active);if(devData||devFailed)renderDevelopment();
+ try{localStorage.setItem('atzloc-language',l);}catch{}try{document.cookie='atzloc_lang='+encodeURIComponent(l)+'; Path=/; Max-Age=31536000; SameSite=Lax';}catch{}renderContactCopyStatus();selectStep(active);if(devData||devFailed)renderDevelopment();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 document.querySelectorAll('[data-step]').forEach(b=>{b.addEventListener('click',()=>selectStep(Number(b.dataset.step)));b.addEventListener('keydown',e=>{let i=active;if(e.key==='ArrowDown'||e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();selectStep(i,true);});});

@@ -1,0 +1,119 @@
+// Cloudflare Worker for atzloc.com: geo/locale detection (/api/locale) and root language redirect (CF-IPCountry + Accept-Language + cookie override).
+
+const COOKIE_NAME = "atzloc_lang";
+const BOT_UA = /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|twitterbot|whatsapp|linkedinbot|embedly|quora|pinterest|curl|wget/i;
+
+const COUNTRY_TO_LANG = new Map([
+  ["HU", "hu"],
+  ["DE", "de"], ["AT", "de"], ["CH", "de"],
+  ["FR", "fr"],
+  ["ES", "es"], ["MX", "es"], ["AR", "es"], ["CO", "es"], ["CL", "es"],
+  ["IT", "it"],
+  ["BR", "pt-br"], ["PT", "pt"],
+  ["PL", "pl"], ["CZ", "cs"], ["SK", "sk"], ["RO", "ro"], ["MD", "ro"],
+  ["RU", "ru"], ["UA", "uk"], ["NL", "nl"], ["BE", "nl"],
+  ["SE", "sv"], ["NO", "no"], ["DK", "da"], ["FI", "fi"],
+  ["TR", "tr"], ["GR", "el"], ["JP", "ja"], ["KR", "ko"],
+  ["CN", "zh"], ["TW", "zh"], ["HK", "zh"],
+  ["VN", "vi"], ["TH", "th"], ["ID", "id"],
+]);
+
+function readCookie(header, name) {
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    const k = part.slice(0, idx).trim();
+    if (k === name) return decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return null;
+}
+
+function parseAcceptLanguage(header) {
+  if (!header) return [];
+  return header
+    .split(",")
+    .map((item) => {
+      const [rawTag, ...params] = item.trim().split(";");
+      let q = 1.0;
+      for (const p of params) {
+        const m = p.trim().match(/^q=([0-9.]+)$/);
+        if (m) q = Number.parseFloat(m[1]);
+      }
+      const tag = rawTag.toLowerCase();
+      return { tag, base: tag.split("-")[0], q: Number.isFinite(q) ? q : 0 };
+    })
+    .filter((x) => x.tag && x.q > 0)
+    .sort((a, b) => b.q - a.q);
+}
+
+export function detectLocale(request) {
+  const cookieLang = readCookie(request.headers.get("Cookie"), COOKIE_NAME);
+  const country = (request.headers.get("CF-IPCountry") || "").trim().toUpperCase() || null;
+
+  if (cookieLang === "hu" || cookieLang === "en") {
+    return { lang: cookieLang, siteLang: cookieLang, country, source: "cookie" };
+  }
+
+  const countryLang = country ? (COUNTRY_TO_LANG.get(country) || null) : null;
+  if (countryLang) {
+    return {
+      lang: countryLang,
+      siteLang: countryLang === "hu" ? "hu" : "en",
+      country,
+      source: "cf-ipcountry",
+    };
+  }
+
+  const accepted = parseAcceptLanguage(request.headers.get("Accept-Language"));
+  if (accepted.length) {
+    const hu = accepted.find((x) => x.base === "hu");
+    const en = accepted.find((x) => x.base === "en");
+    if (hu && (!en || hu.q > en.q)) {
+      return { lang: "hu", siteLang: "hu", country, source: "accept-language" };
+    }
+    const top = accepted[0].tag === "pt-br" ? "pt-br" : accepted[0].base;
+    return { lang: top, siteLang: "en", country, source: "accept-language" };
+  }
+
+  return { lang: "en", siteLang: "en", country, source: "default" };
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/locale") {
+      const info = detectLocale(request);
+      return new Response(JSON.stringify(info), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+          ...(info.country ? { "X-Country": info.country } : {}),
+        },
+      });
+    }
+
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      const queryLang = url.searchParams.get("lang");
+      const ua = request.headers.get("User-Agent") || "";
+      if (queryLang !== "en" && queryLang !== "hu" && !BOT_UA.test(ua)) {
+        const info = detectLocale(request);
+        if (info.siteLang === "hu") {
+          const target = new URL("/hu/", url.origin);
+          return new Response(null, {
+            status: 302,
+            headers: {
+              Location: target.toString(),
+              "Cache-Control": "no-store",
+              Vary: "Cookie, Accept-Language, CF-IPCountry",
+            },
+          });
+        }
+      }
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
