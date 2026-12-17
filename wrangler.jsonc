@@ -1,0 +1,15 @@
+{
+  // atzloc.com: static site on Cloudflare Workers static assets. Deployed by CI (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID secrets).
+  "name": "atzloc",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "atzloc.com", "custom_domain": true },
+    { "pattern": "www.atzloc.com", "custom_domain": true }
+  ]
+}

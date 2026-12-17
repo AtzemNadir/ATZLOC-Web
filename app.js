@@ -1,0 +1,149 @@
+'use strict';
+const hu = {
+ skip:'Ugrás a tartalomra',navWorkflow:'Hogyan működik?',navPrinciples:'Technológia',navDevelopment:'Fejlesztés',navAlpha:'Alfa előnézet',navSupport:'Támogatás',navSupportContact:'Támogatás és kapcsolat',navPartnership:'Együttműködés',
+ heroStatus:'AKTÍV FEJLESZTÉS ALATT',heroTitle:'Játssz a saját<br><em>nyelveden.</em>',heroLead:'AI-támogatott asztali alkalmazás PC-játékok honosításához. Válassz egy támogatott játékot, csatlakoztasd az AI-fiókodat, és bízd az ATZLOC-ra a technikai folyamatot.',ctaWorkflow:'A folyamat bemutatása',ctaStatus:'Fejlesztési állapot',heroNote:'Saját AI-fiók. Saját játékfájlok. Egyszerűbb fordítás.',concept:'Felületi koncepció • illusztratív előnézet',conceptShort:'Tervezett felület',altWorkspace:'Az ATZLOC fordítási munkaterének felületi koncepciója',
+ strip1:'Saját AI-fiók',strip2:'Helyi feldolgozásra épül',strip3:'Biztonságos folytatásra tervezve',
+ workflowKicker:'A JÁTÉKTÓL A FORDÍTÁSIG',workflowTitle:'Kevesebb bonyodalom.<br>Több játék.',workflowIntro:'A cél egy végigvezetett folyamat, amelyhez nem kell programozói tudás, kézi promptolás vagy több AI-előfizetés.',
+ step1Title:'Csatlakoztasd az AI-t',step1Desc:'Használd a már meglévő, megfelelő AI-fiókodat.',step2Title:'Válaszd ki a játékot',step2Desc:'A fájlok, a formátum és a célnyelv azonosítása.',step3Title:'Fordíts és ellenőrizz',step3Desc:'Vezérelt folyamat haladásjelzéssel és ellenőrzéssel.',
+ step1Caption:'A kezdéshez egy támogatott AI csatlakoztatása szükséges.',step2Caption:'A telepített, támogatott játék kiválasztása és felmérése.',step3Caption:'A fordítás és az ellenőrzés egy munkafolyamatban.',
+ techKicker:'A MŰKÖDÉS ALAPJAI',techTitle:'AI a nyelvhez.<br>Kód minden máshoz.',techIntro:'Az ATZLOC célja a honosítás teljes folyamatának vezérlése, nem minden művelet átadása a nyelvi modellnek.',
+ tech1Title:'Célzott kontextus',tech1Desc:'A releváns fogalmak és a környező szöveg segítik a helyes fordítást a teljes projekt ismételt beolvasása nélkül.',tech2Title:'Fordítási memória',tech2Desc:'A megfelelő, ellenőrzött fordítások újrahasznosítása, ahol a kontextus ezt megengedi.',tech3Title:'A játék szerkezetének védelme',tech3Desc:'A formátumfüggő feldolgozás és az ellenőrzések célja a vezérlőkódok, változók és fájlszerkezet megőrzése.',tech4Title:'Megszakítások kezelése',tech4Desc:'A folyamat a haladás megőrzésére és a megszakítások vagy szolgáltatói limitek utáni biztonságos folytatásra épül.',
+ demoKicker:'EGY RÖVID PÉLDA',demoTitle:'A jelentés számít.<br>Ahogyan minden jelölés is.',demoIntro:'A játékfordításban nemcsak a szavakat kell megőrizni. A nevek, helyőrzők és formázás a játék működésének fontos részei lehetnek.',demoNote:'Kitalált szemléltető példa, nem élő AI-fordítás és nem teljesítménymérés.',exampleLabel:'Szemléltető szövegsor',exampleState:'A szerkezet megmaradt',sourceLabel:'FORRÁS',targetLabel:'CÉL',exampleFoot:'A példában mindkét változónév változatlan.',
+ devStatus:'ALFA ELŐTT',devTitle:'Gondosan építjük.<br>Kiadás előtt teszteljük.',devIntro:'Az ATZLOC aktív fejlesztés alatt áll. A következő mérföldkő a stabil, teljes fordítási folyamat, majd a valódi felhasználókkal végzett zárt alfa.',devNote:'Ezen az előnézeten még nincs nyilvános letöltés, fizetős licenc vagy alfa-jelentkezés. A kiadási dátumot és kompatibilitást a tesztelés után közöljük.',
+ navRoadmap:'Ütemterv',navDevlog:'Fejlesztési napló',
+ currentKicker:'JELENLEGI FEJLESZTÉSI CÉL',lastUpdated:'Utolsó frissítés:',seeRoadmap:'A teljes ütemterv',dataError:'Néhány fejlesztési adat jelenleg nem érhető el. Kérjük, nézz vissza később.',noScript:'A fejlesztési adatok megjelenítéséhez JavaScript szükséges.',
+ roadmapKicker:'ÜTEMTERV',roadmapTitle:'Mérföldkövek,<br>nem százalékok.',roadmapIntro:'Minden mérföldkőnél a tényleges állapotot mutatjuk. Igazoltnak csak az számít, amit tesztek vagy valós ellenőrzések megerősítettek, és dátumot csak eldöntött időpontnál közlünk.',
+ st_planned:'Tervezett',st_planned_d:'Későbbre ütemezve, a munka még nem kezdődött el.',st_in_progress:'Folyamatban',st_in_progress_d:'Most készül vagy tesztelés alatt áll.',st_implemented:'Megvalósítva',st_implemented_d:'Elkészült, de még nincs teljesen igazolva.',st_verified:'Igazolva',st_verified_d:'Tesztek vagy valós ellenőrzések megerősítették.',st_available:'Elérhető',st_available_d:'A felhasználók számára kiadva.',
+ philoKicker:'PROJEKTFILOZÓFIA',philoQuote:'„A felhasználó az ATZLOC-ot irányítja.<br>Az ATZLOC irányítja az AI-t.”',philo1Title:'Egy AI elég',philo1Desc:'A cél a teljes folyamat egyetlen támogatott AI-fiókkal.',philo2Title:'Egyszerű használat',philo2Desc:'Végigvezetett lépések promptok, szkriptek és fájlbűvészkedés helyett.',philo3Title:'Független natív alkalmazás',philo3Desc:'Asztali program, amely a saját fájljaidon, a saját gépeden dolgozik.',philo4Title:'Ellenőrzött honosítás',philo4Desc:'A fordítások szerkezetét és minőségét ellenőrizzük, mielőtt a játékba kerülnek.',philoNote:'Ezek fejlesztési célok. Egy funkciót csak igazolás után írunk le elérhetőként.',
+ devlogKicker:'FEJLESZTÉSI NAPLÓ',devlogTitle:'Hírek<br>a műhelyből.',devlogIntro:'A legfrissebb mérföldkő, a korábbi bejegyzések pedig az archívumban.',devlogArchive:'Korábbi bejegyzések',
+ ariaRoadmap:'Ütemterv mérföldkövei',ariaDevlog:'Legfrissebb fejlesztési bejegyzés',ariaArchive:'Korábbi fejlesztési bejegyzések',ariaLegend:'Állapotok jelentése',
+ supportKicker:'A PROJEKT TÁMOGATÁSA',supportTitle:'Segíts közelebb hozni<br><em>a játékokat mindenkihez.</em>',supportIntro:'Az ATZLOC egy független, aktív fejlesztés alatt álló projekt. Ha számodra is fontos, hogy a játékok honosítása elérhetőbbé váljon, önkéntes támogatásoddal segítheted a fejlesztést és a tesztelést.',supportPaypal:'Támogatás PayPalon',supportNote:'A támogatás teljesen önkéntes. Nem vásárlás, nem licenc, nem alfa-meghívó, és nem jelent ígéretet kiadási időpontra.',supportUseTitle:'Mire fordítható a támogatásod?',support1Title:'Fejlesztés és kompatibilitás',support1Desc:'Fájlformátum-adapterek, automatizálás és egyszerűbb kezelhetőség.',support2Title:'Tesztelés és minőség',support2Desc:'AI-fordítási mérések, valódi játékokkal végzett ellenőrzések és stabilitás.',support3Title:'A projekt infrastruktúrája',support3Desc:'Tárhely, fejlesztési erőforrások és az ATZLOC működéséhez szükséges eszközök.',
+ partnershipTitle:'Dolgozzunk együtt.',partnershipIntro:'Szívesen egyeztetünk játékfejlesztőkkel, honosítási szakemberekkel, technológiai partnerekkel és támogatókkal, akiknek hozzánk hasonlóan fontos a játékok hozzáférhetőbbé tétele. Az ATZLOC jelenleg is fejlesztés alatt áll.',partnershipContact:'Együttműködési megkeresések',contactSend:'E-mail küldése',contactCopy:'E-mail-cím másolása',contactCopied:'E-mail-cím a vágólapra másolva.',contactCopyFailed:'A másolás nem sikerült. Jelöld ki és másold ki a fenti e-mail-címet.',
+ faqKicker:'JÓ TUDNI',faqTitle:'Gyakran ismételt<br>kérdések.',q1:'Minden játékkal működik az ATZLOC?',a1:'Nem. A kompatibilitás a játékmotortól, fájlformátumtól és az elérhető adapterektől függ. A játék és verzió támogatását honosítás előtt ellenőrizni kell.',q2:'Több AI-fiókra van szükségem?',a2:'A tervezett alapfolyamat egyetlen megfelelő, csatlakoztatott AI-fiókkal működik. Több szolgáltató használata opcionális. A limitek és költségek a szolgáltatótól függenek.',q3:'Ez egy online fordítószolgáltatás?',a3:'Az ATZLOC asztali honosítási projekt. A helyi folyamat készíti elő és kezeli a játékfájlokat; a fordításhoz szükséges szöveg és kontextus a kiválasztott AI-szolgáltatóhoz kerülhet.',q4:'Már letölthetem a programot?',a4:'Nyilvánosan még nem. A projekt stabilizálása zajlik. A szélesebb elérhetőség előtt zárt tesztelést tervezünk.',footerText:'Független játék-honosítási projekt.'
+};
+const en = {}; const enSource=document.getElementById('i18n-en');
+if(enSource)Object.assign(en,JSON.parse(enSource.textContent));else document.querySelectorAll('[data-t]').forEach(el=>{en[el.dataset.t]=el.innerHTML;});
+Object.assign(en,{contactCopied:'Email address copied to clipboard.',contactCopyFailed:'Copy failed. Select and copy the email address above.',step2Caption:'Select and inspect an installed, supported game.',step3Caption:'Translation and review within one managed workflow.',altWorkspace:'ATZLOC localization workspace design concept',ariaRoadmap:'Roadmap milestones',ariaDevlog:'Latest development update',ariaArchive:'Archived development updates',ariaLegend:'Status meanings'});
+const steps=[
+ {src:'/assets/services.webp',caption:'step1Caption',en:'AI connection screen design concept',hu:'Az AI-csatlakoztatási képernyő koncepciója'},
+ {src:'/assets/choose-game.webp',caption:'step2Caption',en:'Game selection screen design concept',hu:'A játékválasztó képernyő koncepciója'},
+ {src:'/assets/workspace.webp',caption:'step3Caption',en:'Localization workspace design concept',hu:'A fordítási munkaterület koncepciója'}
+];
+let lang='en', active=0, devData=null, devFailed=false;
+const STATUSES=['planned','in_progress','implemented','verified','available'];
+const isDate=v=>{
+ if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ const date=new Date(v+'T00:00:00Z');
+ return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===v;
+};
+const pick=(o,l)=>o&&typeof o==='object'&&typeof o[l]==='string'&&o[l].trim()?o[l]:null;
+function fmtDate(v){try{return new Intl.DateTimeFormat(lang==='hu'?'hu-HU':'en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z'));}catch{return v;}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+const bilingual=o=>Boolean(pick(o,'en')&&pick(o,'hu'));
+const validId=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(v);
+const evidenceRequired=status=>status==='verified'||status==='available';
+function validRoadmapItem(i){
+ return Boolean(i&&validId(i.id)&&STATUSES.includes(i.status)&&bilingual(i.title)&&bilingual(i.description)&&(!evidenceRequired(i.status)||bilingual(i.evidence)));
+}
+function validDevlogEntry(e){return Boolean(e&&validId(e.id)&&isDate(e.date)&&bilingual(e.title)&&bilingual(e.body));}
+function uniqueValid(items,valid,ids=new Set()){
+ return (Array.isArray(items)?items:[]).filter(i=>{
+  if(!valid(i)||ids.has(i.id))return false;
+  ids.add(i.id);return true;
+ });
+}
+function safeUrl(value){
+ if(typeof value!=='string'||!value.startsWith('https://'))return null;
+ try{const url=new URL(value);return url.protocol==='https:'&&url.hostname&&!url.username&&!url.password?url.href:null;}catch{return null;}
+}
+function safeLink(link,l){const url=safeUrl(link&&link.url),label=pick(link&&link.label,l);if(!url||!label)return null;const a=el('a','text-link',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function showFallback(section,on){const f=document.querySelector(section+' [data-fallback]');if(f)f.hidden=!on;}
+function renderDevelopment(){
+ const dict=lang==='hu'?hu:en, roadmapEl=document.querySelector('#roadmap-list'), devlogEl=document.querySelector('#devlog-list');
+ const archive=document.querySelector('#devlog-archive'), archiveList=document.querySelector('#devlog-archive-list'), archiveCount=document.querySelector('#devlog-archive-count');
+ if(!roadmapEl||!devlogEl||!archive||!archiveList||!archiveCount)return;
+ const opened=new Set([...archiveList.querySelectorAll('details[open]')].map(e=>e.parentElement.id));
+ roadmapEl.replaceChildren();devlogEl.replaceChildren();archiveList.replaceChildren();
+ const d=devData&&typeof devData==='object'&&devData.schema===1?devData:{};
+ const ids=new Set(),items=uniqueValid(d.roadmap,validRoadmapItem,ids);
+ const entries=uniqueValid(d.devlog,validDevlogEntry,ids).sort((a,b)=>b.date.localeCompare(a.date));
+ items.forEach(i=>{
+  const li=el('li','roadmap-item'+(i.id===d.current?' current':'')),body=el('div');li.id='m-'+i.id;
+  const head=el('div','roadmap-head');head.append(el('strong',null,pick(i.title,lang)),el('span','status status-'+i.status,dict['st_'+i.status]));
+  body.append(head);const desc=pick(i.description,lang);if(desc)body.append(el('p',null,desc));
+  const ev=(i.status==='verified'||i.status==='available')?pick(i.evidence,lang):null;if(ev)body.append(el('p','evidence',ev));
+  const a=safeLink(i.link,lang);if(a)body.append(a);
+  li.append(el('span','milestone-icon'),body);roadmapEl.append(li);
+ });
+ entries.forEach((e,index)=>{
+  const li=el('li',index===0?'devlog-entry':'archive-entry'),t=el('time',null,fmtDate(e.date)),body=el('div',index===0?null:'archive-body');t.dateTime=e.date;li.id='log-'+String(e.id||e.date);
+  const title=pick(e.title,lang),txt=pick(e.body,lang),a=safeLink(e.link,lang);
+  if(index===0){
+   body.append(el('h3',null,title));if(txt)body.append(el('p',null,txt));if(a)body.append(a);
+   li.append(t,body);devlogEl.append(li);
+  }else{
+   const detail=el('details'),summary=el('summary');summary.append(t,el('span','archive-title',title));detail.append(summary);
+   if(txt)body.append(el('p',null,txt));if(a)body.append(a);detail.append(body);
+   detail.open=opened.has(li.id);li.append(detail);archiveList.append(li);
+  }
+ });
+ archive.hidden=entries.length<=1;
+ archiveCount.textContent=String(Math.max(0,entries.length-1));
+ if(archive.hidden)archive.open=false;
+ const cur=items.find(i=>i.id===d.current&&i.status==='in_progress');
+ document.querySelector('#current-title').textContent=cur?pick(cur.title,lang):'';
+ document.querySelector('#current-desc').textContent=cur?(pick(cur.description,lang)||''):'';
+ const up=document.querySelector('#current-updated');if(cur&&isDate(d.updated)){up.dateTime=d.updated;up.textContent=fmtDate(d.updated);up.parentElement.hidden=false;}else{up.parentElement.hidden=true;}
+ const invalidRoadmap=!Array.isArray(d.roadmap)||items.length!==d.roadmap.length;
+ const invalidDevlog=!Array.isArray(d.devlog)||entries.length!==d.devlog.length;
+ showFallback('#development',devFailed||!cur||!isDate(d.updated));
+ showFallback('#roadmap',devFailed||invalidRoadmap||!items.length);
+ showFallback('#devlog',devFailed||invalidDevlog||!entries.length);
+}
+function loadDevelopment(){
+ fetch('/development.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(d=>{devData=d;devFailed=false;}).catch(()=>{devData=null;devFailed=true;}).finally(renderDevelopment);
+}
+const pageLang=document.documentElement.lang==='hu'?'hu':'en';
+lang=pageLang;if(pageLang==='en'){try{lang=localStorage.getItem('atzloc-language')==='hu'?'hu':'en';}catch{}}
+function selectStep(index,focus=false){
+ active=index;const tabs=[...document.querySelectorAll('[data-step]')];tabs.forEach((t,i)=>{t.classList.toggle('active',i===index);t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
+ const info=steps[index], img=document.querySelector('#workflow-image'), cap=document.querySelector('#workflow-caption');
+ img.src=info.src;img.alt=info[lang];cap.dataset.t=info.caption;cap.textContent=(lang==='hu'?hu:en)[info.caption];document.querySelector('#workflow-panel').setAttribute('aria-labelledby','tab-'+index);if(focus)tabs[index].focus();
+}
+const contactCopyButton=document.querySelector('#copy-contact-email');
+const contactEmail=document.querySelector('#contact-email');
+const contactCopyStatus=document.querySelector('#contact-copy-status');
+let contactCopyState=null;
+function renderContactCopyStatus(){
+ const dict=lang==='hu'?hu:en;
+ contactCopyStatus.textContent=contactCopyState?dict[contactCopyState]:'';
+}
+async function copyContactEmail(){
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+  await navigator.clipboard.writeText(contactEmail.textContent.trim());
+  contactCopyState='contactCopied';
+ }catch{
+  contactCopyState='contactCopyFailed';
+ }
+ renderContactCopyStatus();
+}
+contactCopyButton.addEventListener('click',copyContactEmail);
+contactCopyButton.hidden=false;
+function setLanguage(l){
+ lang=l;const dict=l==='hu'?hu:en;document.documentElement.lang=l;document.title=l==='hu'?'ATZLOC — AI-támogatott játékfordítás és játékmagyarítás':'ATZLOC — AI-assisted PC game translation';
+ document.querySelectorAll('[data-t]').forEach(el=>{if(dict[el.dataset.t]!=null)el.innerHTML=dict[el.dataset.t];});
+ document.querySelectorAll('[data-alt]').forEach(el=>{if(dict[el.dataset.alt])el.alt=dict[el.dataset.alt];});
+ document.querySelectorAll('[data-aria]').forEach(el=>{if(dict[el.dataset.aria])el.setAttribute('aria-label',dict[el.dataset.aria]);});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ try{localStorage.setItem('atzloc-language',l);}catch{}renderContactCopyStatus();selectStep(active);if(devData||devFailed)renderDevelopment();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+document.querySelectorAll('[data-step]').forEach(b=>{b.addEventListener('click',()=>selectStep(Number(b.dataset.step)));b.addEventListener('keydown',e=>{let i=active;if(e.key==='ArrowDown'||e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();selectStep(i,true);});});
+const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
+setLanguage(lang);
+loadDevelopment();

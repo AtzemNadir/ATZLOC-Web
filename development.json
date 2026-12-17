@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "updated": "2026-12-17",
+  "current": "native-app-validation",
+  "roadmap": [
+    {
+      "id": "engine-core",
+      "status": "implemented",
+      "title": {
+        "en": "Localization engine core",
+        "hu": "A honosítómotor alapjai"
+      },
+      "description": {
+        "en": "Text extraction, translation memory, structure and placeholder checks, and safe resumption are implemented in the engine.",
+        "hu": "A szövegkinyerés, a fordítási memória, a szerkezet- és helyőrző-ellenőrzés és a biztonságos folytatás a motorban megvalósult."
+      }
+    },
+    {
+      "id": "native-app-validation",
+      "status": "in_progress",
+      "title": {
+        "en": "Native desktop app and automated end-to-end validation",
+        "hu": "Natív asztali alkalmazás és automatizált végponttól végpontig tartó ellenőrzés"
+      },
+      "description": {
+        "en": "The full workflow now runs from the desktop app without a terminal: in a live test, importing, pre-translating and AI-translating a game took about 18 minutes. Next: AI review of the machine drafts, clearer pause and resume controls, and final acceptance testing from a fresh user profile.",
+        "hu": "A teljes folyamat már terminál nélkül, az asztali alkalmazásból fut: egy élő teszten egy játék importja, előfordítása és AI-fordítása kb. 18 percig tartott. A következő lépések: a gépi vázlatok AI-lektorálása, egyértelműbb szüneteltetés és folytatás, valamint a végső elfogadási teszt friss felhasználói profillal."
+      }
+    },
+    {
+      "id": "performance",
+      "status": "in_progress",
+      "title": {
+        "en": "Controlled performance and AI-efficiency tuning",
+        "hu": "Kontrollált teljesítmény- és AI-hatékonysági finomhangolás"
+      },
+      "description": {
+        "en": "A built-in offline pre-translator now drafts most lines on the computer's processor without using AI tokens. Adaptive translation batches and optional parallel use of several AIs are implemented. Measurements continue to reduce AI usage without lowering quality.",
+        "hu": "Egy beépített, offline előfordító a sorok többségét a számítógép processzorán, AI-tokenek nélkül készíti el vázlatként. Az adaptív fordítási kötegek és több AI opcionális párhuzamos használata megvalósult. A mérések folytatódnak, hogy az AI-használat csökkenjen a minőség rontása nélkül."
+      }
+    },
+    {
+      "id": "platform-expansion",
+      "status": "in_progress",
+      "title": {
+        "en": "More game engines, stores and language pairs",
+        "hu": "Több játékmotor, áruház és nyelvpár"
+      },
+      "description": {
+        "en": "First step done: game selection now also recognises Steam, Epic Games and GOG libraries, and the catalogue of formats and target languages has been extended. Each new format or platform is still supported only after it has been checked on real files.",
+        "hu": "Az első lépés kész: a játékválasztó már a Steam, az Epic Games és a GOG könyvtárait is felismeri, és bővült a formátumok és célnyelvek katalógusa. Új formátum vagy platform továbbra is csak valódi fájlokon végzett ellenőrzés után számít támogatottnak."
+      }
+    },
+    {
+      "id": "public-alpha",
+      "status": "planned",
+      "title": {
+        "en": "Public alpha",
+        "hu": "Nyilvános alfa"
+      },
+      "description": {
+        "en": "Controlled alpha testing comes first. Public alpha follows only after the desktop app passes its acceptance tests. No date has been set.",
+        "hu": "Először zárt alfateszt következik. A nyilvános alfa csak az asztali alkalmazás elfogadási tesztjeinek sikeres teljesítése után indulhat. Időpontja még nincs."
+      }
+    }
+  ],
+  "devlog": [
+    {
+      "id": "2026-12-16-offline-pretranslation",
+      "date": "2026-12-16",
+      "title": {
+        "en": "Offline pre-translation and a full run from the desktop app",
+        "hu": "Offline előfordítás és teljes futás az asztali alkalmazásból"
+      },
+      "body": {
+        "en": "In a live test, the desktop app took a game from import to the end of its translation run in about 18 minutes, without a terminal. A new built-in pre-translator running on the computer's processor drafted 18,724 of 20,257 lines in five and a half minutes without using any AI tokens, and the connected AI handled the rest. The machine drafts are not yet reviewed by the AI, so this result is not release-ready: that review is the next step. Game selection now also recognises Steam, Epic Games and GOG libraries.",
+        "hu": "Egy élő teszten az asztali alkalmazás terminál nélkül, kb. 18 perc alatt jutott el egy játék importjától a fordítási futás végéig. Az új, beépített előfordító a számítógép processzorán, AI-tokenek nélkül, öt és fél perc alatt 20 257 sorból 18 724-et készített el vázlatként, a többit a csatlakoztatott AI fordította. A gépi vázlatokat az AI még nem lektorálja, ezért ez az eredmény nem kiadásra kész: ez a következő lépés. A játékválasztó már a Steam, az Epic Games és a GOG könyvtárait is felismeri."
+      }
+    },
+    {
+      "id": "2026-12-14-efficient-localization",
+      "date": "2026-12-14",
+      "title": {
+        "en": "More efficient text extraction and AI translation",
+        "hu": "Hatékonyabb szövegkinyerés és AI-fordítás"
+      },
+      "body": {
+        "en": "In one internal game test, source-language filtering reduced the extracted record set from 230,478 to 20,640 without losing previously identified translatable records. A separate 200-line AI trial saved 194 lines, of which 171 passed automated quality checks on the first attempt. Adaptive batches, structure validation and targeted retries are now part of the development build. Automated integration tests passed; the full desktop acceptance test and public alpha are still ahead.",
+        "hu": "Egy belső játéktesztben a forrásnyelvi szűrés 230 478-ról 20 640-re csökkentette a kinyert rekordok számát, a korábban fordítandónak azonosított rekordok elvesztése nélkül. Egy külön 200 soros AI-próbában 194 sor mentésre került, ebből 171 elsőre átment az automatizált minőségellenőrzésen. Az adaptív kötegelés, a szerkezeti ellenőrzés és a célzott újrapróbálkozás már a fejlesztői verzió része. A nyilvános alfa előtt még teljes asztali elfogadási tesztre van szükség. Az automatizált integrációs tesztek már sikeresek a fejlesztői ágon."
+      }
+    },
+    {
+      "id": "2026-12-13-automated-validation",
+      "date": "2026-12-13",
+      "title": {
+        "en": "Automated validation of the desktop app has started",
+        "hu": "Elindult az asztali alkalmazás automatizált ellenőrzése"
+      },
+      "body": {
+        "en": "Instead of relying only on manual click-through tests, we are building an isolated test system that drives the real desktop interface from a fresh profile: connecting a library, choosing a game, preparing the text and running a short trial translation. Feedback from the first manual tests has already simplified several screens.",
+        "hu": "A kézi végigkattintásos próbák mellett egy elkülönített tesztrendszert építünk, amely friss profillal a valódi asztali felületet vezérli: könyvtár csatlakoztatása, játék kiválasztása, a szövegek előkészítése és egy rövid próbafordítás. Az első kézi próbák visszajelzései alapján több képernyő már egyszerűbb lett."
+      }
+    },
+    {
+      "id": "2026-12-13-website-live",
+      "date": "2026-12-13",
+      "title": {
+        "en": "atzloc.com and project support are live",
+        "hu": "Elérhető az atzloc.com és a projekt támogatása"
+      },
+      "body": {
+        "en": "The project now has its own website with an overview of the planned workflow, answers to common questions and an option for voluntary support via PayPal.",
+        "hu": "A projektnek saját weboldala lett: bemutatja a tervezett folyamatot, válaszol a gyakori kérdésekre, és lehetőséget ad az önkéntes PayPal-támogatásra."
+      }
+    }
+  ]
+}
