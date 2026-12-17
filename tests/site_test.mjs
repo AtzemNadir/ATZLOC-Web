@@ -182,9 +182,13 @@ try {
   check("/hu/ serves Hungarian HTML (lang, h1, canonical, hreflang)", huPage.lang === "hu" && /nyelveden/.test(huPage.h1) && huPage.canonical === "https://atzloc.com/hu/" && huPage.alt.length === 3, JSON.stringify([huPage.lang, huPage.h1, huPage.canonical, huPage.alt]));
   check("/hu/ assets, CSS and data load from root", huPage.imgs.length === 0 && huPage.roadmap === DATA.roadmap.length && huPage.status.includes("Folyamatban") && huPage.css !== "rgba(0, 0, 0, 0)", JSON.stringify(huPage.imgs) + " " + huPage.css);
   await evaluate(`document.querySelector('[data-lang=en]').click()`); await sleep(300);
-  const huToEn = await evaluate(`[document.documentElement.lang, document.querySelector('h1').innerHTML, document.querySelector('#roadmap-list .status').textContent]`);
+  const huToEn = await evaluate(`[document.documentElement.lang, document.querySelector('h1').innerHTML, document.querySelector('#roadmap-list .status').textContent, location.pathname]`);
   const enH1 = (readFileSync(join(ROOT, "index.html"), "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
   check("/hu/ EN switch restores English text", huToEn[0] === "en" && huToEn[1] === enH1 && /^[A-Z][a-z]/.test(huToEn[2]), JSON.stringify(huToEn));
+  check("/hu/ EN switch moves URL to /", huToEn[3] === "/", huToEn[3]);
+  await evaluate(`document.querySelector('[data-lang=hu]').click()`); await sleep(300);
+  const enToHu = await evaluate(`[document.documentElement.lang, location.pathname]`);
+  check("EN -> HU switch moves URL to /hu/", enToHu[0] === "hu" && enToHu[1] === "/hu/", JSON.stringify(enToHu));
   await evaluate(`localStorage.removeItem('atzloc-language')`);
 
   // Network: only same-origin requests, no third-party/analytics

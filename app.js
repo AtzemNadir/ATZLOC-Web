@@ -137,6 +137,8 @@ function setLanguage(l){
  document.querySelectorAll('[data-alt]').forEach(el=>{if(dict[el.dataset.alt])el.alt=dict[el.dataset.alt];});
  document.querySelectorAll('[data-aria]').forEach(el=>{if(dict[el.dataset.aria])el.setAttribute('aria-label',dict[el.dataset.aria]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ const path=l==='hu'?'/hu/':'/';if(location.pathname!==path){try{history.replaceState(null,'',path+location.search+location.hash);}catch{}}
+ const canon=document.querySelector('link[rel=canonical]');if(canon)canon.href='https://atzloc.com'+path;
  try{localStorage.setItem('atzloc-language',l);}catch{}renderContactCopyStatus();selectStep(active);if(devData||devFailed)renderDevelopment();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
