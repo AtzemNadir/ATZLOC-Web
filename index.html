@@ -33,7 +33,8 @@
       "name": "ATZLOC",
       "url": "https://atzloc.com/",
       "logo": "https://atzloc.com/assets/favicon.png",
-      "email": "contact@atzloc.com"
+      "email": "contact@atzloc.com",
+      "sameAs": ["https://github.com/AtzemNadir/ATZLOC-Web"]
     },
     {
       "@type": "WebSite",
@@ -42,6 +43,44 @@
       "url": "https://atzloc.com/",
       "inLanguage": ["en", "hu"],
       "publisher": { "@id": "https://atzloc.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://atzloc.com/#software",
+      "name": "ATZLOC",
+      "url": "https://atzloc.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "AI-assisted desktop tool for localizing PC games: connect your own AI account, select a supported game, and run a managed translation workflow with structure and quality checks.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://atzloc.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://atzloc.com/#faq",
+      "url": "https://atzloc.com/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ATZLOC work with every game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Compatibility depends on the game engine, file format and available adapters. A supported game and version must be validated before localization." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need more than one AI account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The intended standard workflow uses one eligible connected AI account. Multiple providers are optional for advanced use. Usage limits and costs depend on your provider." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an online translation service?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ATZLOC is a desktop localization project. The local workflow prepares and manages game files; selected text and context may be sent to your chosen AI provider as required for translation." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download it now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not publicly. The project is still being stabilized. A controlled testing phase is planned before wider distribution." }
+        }
+      ]
     }
   ]
 }
@@ -54,7 +93,7 @@
  <div class="shell header-inner">
   <a class="brand" href="#top" aria-label="ATZLOC home"><img src="/assets/logo.webp" width="42" height="42" alt=""><span>ATZLOC<span class="brand-dot">.</span></span></a>
   <nav id="nav" aria-label="Main navigation"><a href="#workflow" data-t="navWorkflow">How it works</a><a href="#principles" data-t="navPrinciples">Technology</a><a href="#roadmap" data-t="navRoadmap">Roadmap</a><a href="#devlog" data-t="navDevlog">Devlog</a><a href="#support" data-t="navSupportContact">Support &amp; contact</a></nav>
-  <div class="header-actions"><div class="lang" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="hu" aria-pressed="false">HU</button></div><a class="button small header-cta" href="#development" data-t="navAlpha">Alpha preview</a><button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
+  <div class="header-actions"><div class="lang" aria-label="Language"><a data-lang="en" href="/" hreflang="en" aria-current="true">EN</a><a data-lang="hu" href="/hu/" hreflang="hu">HU</a></div><a class="button small header-cta" href="#development" data-t="navAlpha">Alpha preview</a><button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
  </div>
 </header>
 <main id="main">
@@ -63,6 +102,7 @@
   <div class="hero-copy">
    <div class="eyebrow"><span class="pulse"></span><span data-t="heroStatus">IN ACTIVE DEVELOPMENT</span></div>
    <h1 data-t="heroTitle">Games speak<br><em>your language.</em></h1>
+   <p class="hero-subtitle" data-t="heroSubtitle">AI-assisted PC game translation and localization</p>
    <p class="lead" data-t="heroLead">An AI-assisted desktop tool for localizing your PC games. Choose a supported game, connect your AI, and let ATZLOC handle the technical workflow.</p>
    <div class="actions"><a class="button primary" href="#workflow" data-t="ctaWorkflow">Explore the workflow</a><a class="button secondary" href="#development" data-t="ctaStatus">Development status</a></div>
    <div class="hero-note" data-t="heroNote">Your AI account. Your game files. A simpler way to translate.</div>
@@ -88,7 +128,7 @@
     <button class="step" id="tab-2" role="tab" aria-selected="false" aria-controls="workflow-panel" data-step="2" tabindex="-1"><span class="step-number">03</span><span><strong data-t="step3Title">Translate and review</strong><span data-t="step3Desc">Run a managed workflow with progress and checks.</span></span></button>
    </div>
    <div class="workflow-panel" id="workflow-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-    <div class="preview-frame"><img id="workflow-image" src="/assets/services.webp" width="1600" height="900" alt="Concept of the AI connection screen" loading="lazy"></div>
+    <div class="preview-frame"><img id="workflow-image" src="/assets/services.webp" width="1600" height="900" alt="AI connection screen design concept" data-alt="altServices" loading="lazy"></div>
     <div class="workflow-caption"><span id="workflow-caption" data-t="step1Caption">Connect one supported provider to begin.</span><small data-t="conceptShort">Design preview</small></div>
    </div>
   </div>
@@ -216,5 +256,5 @@
  </div></div>
 </section>
 </main>
-<footer><div class="shell footer-inner"><div><a class="brand" href="#top"><img src="/assets/logo.webp" width="36" height="36" alt=""><span>ATZLOC<span class="brand-dot">.</span></span></a><p data-t="footerText">Independent game localization project.</p></div><div class="footer-links"><a href="#workflow" data-t="navWorkflow">How it works</a><a href="#development" data-t="navDevelopment">Development</a><a href="#roadmap" data-t="navRoadmap">Roadmap</a><a href="#devlog" data-t="navDevlog">Devlog</a><a href="#support" data-t="navSupport">Support</a><a href="#partnership" data-t="navPartnership">Partnership</a><a href="#faq">FAQ</a></div><span class="copyright">© 2026 ATZLOC</span></div></footer>
+<footer><div class="shell footer-inner"><div><a class="brand" href="#top"><img src="/assets/logo.webp" width="36" height="36" alt=""><span>ATZLOC<span class="brand-dot">.</span></span></a><p data-t="footerText">Independent game localization project.</p></div><div class="footer-links"><a href="#workflow" data-t="navWorkflow">How it works</a><a href="#development" data-t="navDevelopment">Development</a><a href="#roadmap" data-t="navRoadmap">Roadmap</a><a href="#devlog" data-t="navDevlog">Devlog</a><a href="#support" data-t="navSupport">Support</a><a href="#partnership" data-t="navPartnership">Partnership</a><a href="#faq">FAQ</a><a href="https://github.com/AtzemNadir/ATZLOC-Web" rel="noopener">GitHub</a></div><span class="copyright">© 2026 ATZLOC</span></div></footer>
 </body></html>

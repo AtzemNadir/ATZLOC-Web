@@ -95,7 +95,14 @@ export default {
       });
     }
 
-    if (url.pathname === "/" || url.pathname === "/index.html") {
+    // Canonical URL redirects: one indexable URL per language (301, query preserved).
+    const canonicalPath = { "/hu": "/hu/", "/hu/index.html": "/hu/", "/index.html": "/" }[url.pathname];
+    if (canonicalPath) {
+      const target = new URL(canonicalPath + url.search, url.origin);
+      return new Response(null, { status: 301, headers: { Location: target.toString() } });
+    }
+
+    if (url.pathname === "/") {
       const queryLang = url.searchParams.get("lang");
       const ua = request.headers.get("User-Agent") || "";
       if (queryLang !== "en" && queryLang !== "hu" && !BOT_UA.test(ua)) {

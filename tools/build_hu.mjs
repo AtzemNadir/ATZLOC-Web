@@ -75,9 +75,9 @@ html = html.replace(/(<[^>]*\sdata-alt="([^"]+)"[^>]*>)/g, (tag, _t, key) =>
 html = html.replace(/(<[^>]*\sdata-aria="([^"]+)"[^>]*>)/g, (tag, _t, key) =>
   hu[key] ? tag.replace(/\saria-label="[^"]*"/, ` aria-label="${hu[key]}"`) : tag);
 
-// Language buttons: HU pressed
-html = html.replace('<button data-lang="en" aria-pressed="true">', '<button data-lang="en" aria-pressed="false">')
-           .replace('<button data-lang="hu" aria-pressed="false">', '<button data-lang="hu" aria-pressed="true">');
+// Language links: HU is the current page
+html = html.replace('<a data-lang="en" href="/" hreflang="en" aria-current="true">', '<a data-lang="en" href="/" hreflang="en">')
+           .replace('<a data-lang="hu" href="/hu/" hreflang="hu">', '<a data-lang="hu" href="/hu/" hreflang="hu" aria-current="true">');
 
 // Head
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -93,6 +93,20 @@ sub(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:
 sub(/<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="hu_HU">/,
     '<meta property="og:locale" content="hu_HU">\n<meta property="og:locale:alternate" content="en_US">', "og:locale");
 sub(/"inLanguage": \["en", "hu"\]/, '"inLanguage": ["hu", "en"]', "json-ld inLanguage");
+// JSON-LD SoftwareApplication + FAQPage: Hungarian URL, language, description and Q&A
+// (Q&A text comes from the same hu dictionary as the visible FAQ, so schema and page cannot drift).
+sub(/"@id": "https:\/\/atzloc\.com\/#software",\n      "name": "ATZLOC",\n      "url": "https:\/\/atzloc\.com\/",/,
+    '"@id": "https://atzloc.com/hu/#software",\n      "name": "ATZLOC",\n      "url": "https://atzloc.com/hu/",', "json-ld software url");
+sub(/"description": "AI-assisted desktop tool[^"]*"/,
+    '"description": "AI-támogatott asztali alkalmazás PC-játékok honosításához: csatlakoztasd a saját AI-fiókodat, válassz egy támogatott játékot, és futtasd a vezérelt fordítási folyamatot szerkezeti és minőségi ellenőrzésekkel."',
+    "json-ld software description");
+html = html.replaceAll('"https://atzloc.com/#faq"', '"https://atzloc.com/hu/#faq"');
+html = html.replaceAll('"inLanguage": "en"', '"inLanguage": "hu"');
+for (const key of ["q1", "a1", "q2", "a2", "q3", "a3", "q4", "a4"]) {
+  const enJson = JSON.stringify(r.original[key]);
+  if (!html.includes(enJson)) throw new Error("json-ld FAQ string not found: " + key);
+  html = html.replace(enJson, JSON.stringify(hu[key]));
+}
 // English strings for the in-page EN switch (app.js reads #i18n-en instead of the now Hungarian DOM).
 const enJson = JSON.stringify(r.original).replace(/</g, "\\u003c");
 sub(/<script src="\/app.js" defer><\/script>/, `<script type="application/json" id="i18n-en">${enJson}</script>\n<script src="/app.js" defer></script>`, "app.js script");
