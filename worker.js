@@ -109,6 +109,7 @@ export default {
         const info = detectLocale(request);
         if (info.siteLang === "hu") {
           const target = new URL("/hu/", url.origin);
+          target.search = url.search;
           return new Response(null, {
             status: 302,
             headers: {
