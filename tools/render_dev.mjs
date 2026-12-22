@@ -60,9 +60,9 @@ export function renderDevelopment(html, data, lang, statusLabels) {
   const entries = uniqueValid(d.devlog, validDevlogEntry, ids).sort((a, b) => b.date.localeCompare(a.date));
   const roadmap = items.map(i => {
     const desc = pick(i.description, lang), ev = (i.status === "verified" || i.status === "available") ? pick(i.evidence, lang) : null;
-    return `<li class="roadmap-item${i.id === d.current ? " current" : ""}" id="m-${i.id}"><span class="milestone-icon"></span><div>`
-      + `<div class="roadmap-head"><strong>${esc(pick(i.title, lang))}</strong><span class="status status-${i.status}">${esc(statusLabels[i.status])}</span></div>`
-      + (desc ? `<p>${esc(desc)}</p>` : "") + (ev ? `<p class="evidence">${esc(ev)}</p>` : "") + safeLink(i.link, lang) + `</div></li>`;
+    return `<li class="roadmap-item${i.id === d.current ? " current" : ""}" id="m-${i.id}"><details${i.id === d.current ? " open" : ""}>`
+      + `<summary class="roadmap-head"><strong>${esc(pick(i.title, lang))}</strong><span class="status status-${i.status}">${esc(statusLabels[i.status])}</span></summary>`
+      + (desc ? `<p>${esc(desc)}</p>` : "") + (ev ? `<p class="evidence">${esc(ev)}</p>` : "") + safeLink(i.link, lang) + `</details></li>`;
   }).join("");
   const time = e => `<time datetime="${e.date}">${esc(fmtDate(e.date, lang))}</time>`;
   const body = e => { const t = pick(e.body, lang); return (t ? `<p>${esc(t)}</p>` : "") + safeLink(e.link, lang); };
