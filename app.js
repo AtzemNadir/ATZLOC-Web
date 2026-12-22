@@ -12,7 +12,7 @@ const hu = {
  devStatus:'ALFA ELŐTT',devTitle:'Gondosan építjük.<br>Kiadás előtt teszteljük.',devIntro:'Az ATZLOC aktív fejlesztés alatt áll. A következő mérföldkő a stabil, teljes fordítási folyamat, majd a valódi felhasználókkal végzett zárt alfa.',devNote:'Ezen az előnézeten még nincs nyilvános letöltés, fizetős licenc vagy alfa-jelentkezés. A kiadási dátumot és kompatibilitást a tesztelés után közöljük.',
  navRoadmap:'Ütemterv',navDevlog:'Fejlesztési napló',
  currentKicker:'JELENLEGI FEJLESZTÉSI CÉL',lastUpdated:'Utolsó frissítés:',seeRoadmap:'A teljes ütemterv',dataError:'Néhány fejlesztési adat jelenleg nem érhető el. Kérjük, nézz vissza később.',
- roadmapKicker:'ÜTEMTERV',roadmapTitle:'Mérföldkövek,<br>nem százalékok.',roadmapIntro:'Minden mérföldkőnél a tényleges állapotot mutatjuk. Igazoltnak csak az számít, amit tesztek vagy valós ellenőrzések megerősítettek, és dátumot csak eldöntött időpontnál közlünk.',
+ roadmapKicker:'ÜTEMTERV',roadmapTitle:'Mérföldkövek,<br>nem százalékok.',roadmapIntro:'Nyisd le a mappákat, és nézd meg, mi működik már, és mit kell még tesztelnünk. Az aktuális mérföldkövet nyitva találod.',
  st_planned:'Tervezett',st_planned_d:'Későbbre ütemezve, a munka még nem kezdődött el.',st_in_progress:'Folyamatban',st_in_progress_d:'Most készül vagy tesztelés alatt áll.',st_implemented:'Megvalósítva',st_implemented_d:'Elkészült, de még nincs teljesen igazolva.',st_verified:'Igazolva',st_verified_d:'Tesztek vagy valós ellenőrzések megerősítették.',st_available:'Elérhető',st_available_d:'A felhasználók számára kiadva.',
  philoKicker:'PROJEKTFILOZÓFIA',philoQuote:'„A felhasználó az ATZLOC-ot irányítja.<br>Az ATZLOC irányítja az AI-t.”',philo1Title:'Egy AI elég',philo1Desc:'A cél a teljes folyamat egyetlen támogatott AI-fiókkal.',philo2Title:'Egyszerű használat',philo2Desc:'Végigvezetett lépések promptok, szkriptek és fájlbűvészkedés helyett.',philo3Title:'Független natív alkalmazás',philo3Desc:'Asztali program, amely a saját fájljaidon, a saját gépeden dolgozik.',philo4Title:'Ellenőrzött honosítás',philo4Desc:'A fordítások szerkezetét és minőségét ellenőrizzük, mielőtt a játékba kerülnek.',philoNote:'Ezek fejlesztési célok. Egy funkciót csak igazolás után írunk le elérhetőként.',
  devlogKicker:'FEJLESZTÉSI NAPLÓ',devlogTitle:'Hírek<br>a műhelyből.',devlogIntro:'A legfrissebb mérföldkő, a korábbi bejegyzések pedig az archívumban.',devlogArchive:'Korábbi bejegyzések',
@@ -63,17 +63,19 @@ function renderDevelopment(){
  const archive=document.querySelector('#devlog-archive'), archiveList=document.querySelector('#devlog-archive-list'), archiveCount=document.querySelector('#devlog-archive-count');
  if(!roadmapEl||!devlogEl||!archive||!archiveList||!archiveCount)return;
  const opened=new Set([...archiveList.querySelectorAll('details[open]')].map(e=>e.parentElement.id));
+ const folders=new Map([...roadmapEl.querySelectorAll('details')].map(e=>[e.parentElement.id,e.open]));
  roadmapEl.replaceChildren();devlogEl.replaceChildren();archiveList.replaceChildren();
  const d=devData&&typeof devData==='object'&&devData.schema===1?devData:{};
  const ids=new Set(),items=uniqueValid(d.roadmap,validRoadmapItem,ids);
  const entries=uniqueValid(d.devlog,validDevlogEntry,ids).sort((a,b)=>b.date.localeCompare(a.date));
  items.forEach(i=>{
-  const li=el('li','roadmap-item'+(i.id===d.current?' current':'')),body=el('div');li.id='m-'+i.id;
-  const head=el('div','roadmap-head');head.append(el('strong',null,pick(i.title,lang)),el('span','status status-'+i.status,dict['st_'+i.status]));
+  const li=el('li','roadmap-item'+(i.id===d.current?' current':'')),body=el('details');li.id='m-'+i.id;
+  body.open=folders.get(li.id)??(i.id===d.current);
+  const head=el('summary','roadmap-head');head.append(el('strong',null,pick(i.title,lang)),el('span','status status-'+i.status,dict['st_'+i.status]));
   body.append(head);const desc=pick(i.description,lang);if(desc)body.append(el('p',null,desc));
   const ev=(i.status==='verified'||i.status==='available')?pick(i.evidence,lang):null;if(ev)body.append(el('p','evidence',ev));
   const a=safeLink(i.link,lang);if(a)body.append(a);
-  li.append(el('span','milestone-icon'),body);roadmapEl.append(li);
+  li.append(body);roadmapEl.append(li);
  });
  entries.forEach((e,index)=>{
   const li=el('li',index===0?'devlog-entry':'archive-entry'),t=el('time',null,fmtDate(e.date)),body=el('div',index===0?null:'archive-body');t.dateTime=e.date;li.id='log-'+String(e.id||e.date);

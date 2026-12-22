@@ -94,6 +94,19 @@ try {
   }))()`);
   check(`EN roadmap renders ${DATA.roadmap.length} milestones`, en.roadmap.length === DATA.roadmap.length, JSON.stringify(en.roadmap));
   check("exactly one current milestone, status In progress", en.roadmap.filter(r => r[2]).length === 1 && en.roadmap.find(r => r[2])[1] === "In progress");
+  const foldersOK = await evaluate(`(() => {
+    const rows = [...document.querySelectorAll('#roadmap-list > li')];
+    return rows.every(row => {
+      const folder = row.querySelector('details'), head = folder?.querySelector('summary');
+      if (!head || folder.open !== row.classList.contains('current')) return false;
+      const before = folder.open;
+      head.click();
+      const changed = folder.open !== before;
+      head.click();
+      return changed && folder.open === before;
+    });
+  })()`);
+  check("roadmap folders toggle independently; only current starts open", foldersOK);
   const allLog = [...en.devlog, ...en.archive];
   check("devlog: newest entry shown, rest archived, newest first", en.devlog.length === 1 && en.devlog[0] === DEVLOG_SORTED[0].date && allLog.length === DATA.devlog.length && JSON.stringify(allLog) === JSON.stringify([...allLog].sort().reverse()), allLog.join(","));
   check("current milestone + last updated shown (EN)", en.current.length > 10 && /2026/.test(en.updated), `${en.current} | ${en.updated}`);

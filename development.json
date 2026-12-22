@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "current": "native-app-validation",
   "roadmap": [
     {
@@ -19,8 +19,8 @@
       "id": "native-app-validation",
       "status": "in_progress",
       "title": {
-        "en": "Native desktop app and automated end-to-end validation",
-        "hu": "Natív asztali alkalmazás és automatizált végponttól végpontig tartó ellenőrzés"
+        "en": "Desktop app testing",
+        "hu": "Az asztali alkalmazás tesztelése"
       },
       "description": {
         "en": "The full workflow now runs from the desktop app without a terminal: in a live test, importing, pre-translating and AI-translating a game took about 18 minutes. Next: AI review of the machine drafts, clearer pause and resume controls, and final acceptance testing from a fresh user profile.",
@@ -28,11 +28,23 @@
       }
     },
     {
+      "id": "package-safety",
+      "status": "in_progress",
+      "title": {
+        "en": "Rebuilding and restoring game files",
+        "hu": "Játékfájlok visszaépítése és helyreállítása"
+      },
+      "description": {
+        "en": "For CRIWARE and Unreal LOCRES, ATZLOC now tries rebuilding the original text before translation. If the check fails, translation stops. We still need to verify the result in real games and complete the checks for Unreal IoStore packages.",
+        "hu": "A CRIWARE és az Unreal LOCRES esetében az ATZLOC fordítás előtt megpróbálja visszaépíteni az eredeti szöveget. Ha a próba hibát jelez, a fordítás nem indul el. Hátravan még a játékon belüli ellenőrzés és az Unreal IoStore csomagok teljes visszaolvasása."
+      }
+    },
+    {
       "id": "performance",
       "status": "in_progress",
       "title": {
-        "en": "Controlled performance and AI-efficiency tuning",
-        "hu": "Kontrollált teljesítmény- és AI-hatékonysági finomhangolás"
+        "en": "Offline drafts and AI usage",
+        "hu": "Offline előfordítás és AI-használat"
       },
       "description": {
         "en": "A built-in offline pre-translator now drafts most lines on the computer's processor without using AI tokens. Adaptive translation batches and optional parallel use of several AIs are implemented. Measurements continue to reduce AI usage without lowering quality.",
@@ -43,8 +55,8 @@
       "id": "platform-expansion",
       "status": "in_progress",
       "title": {
-        "en": "More game engines, stores and language pairs",
-        "hu": "Több játékmotor, áruház és nyelvpár"
+        "en": "Game engines, stores and languages",
+        "hu": "Játékmotorok, áruházak és nyelvek"
       },
       "description": {
         "en": "First step done: game selection now also recognises Steam, Epic Games and GOG libraries, and the catalogue of formats and target languages has been extended. Each new format or platform is still supported only after it has been checked on real files.",
@@ -65,6 +77,18 @@
     }
   ],
   "devlog": [
+    {
+      "id": "2026-12-22-package-safety",
+      "date": "2026-12-22",
+      "title": {
+        "en": "Can we get the original game files back?",
+        "hu": "Visszakapjuk az eredeti játékfájlokat?"
+      },
+      "body": {
+        "en": "We rebuilt two test packages, one for CRIWARE and one for Unreal PAK. Both times, uninstalling the patch restored the original files byte for byte. When we deliberately changed the rebuilt packages, the release check caught both changes. In a separate test, the installer rolled back automatically when we simulated a full disk. After a manual interruption, running uninstall restored the files. These command-line tests used synthetic data and simulated translation. They tell us about file safety, not translation quality or how a game runs.",
+        "hu": "Két tesztcsomagot építettünk vissza, egyet CRIWARE, egyet Unreal PAK formátumban. A magyarítás eltávolítása után mindkét esetben bájtra pontosan visszakaptuk az eredeti fájlokat. Amikor szándékosan módosítottuk az elkészült csomagokat, a kiadás előtti ellenőrzés mindkét eltérést kiszúrta. Külön kipróbáltuk azt is, mi történik, ha telepítés közben elfogy a tárhely. A szimulált hibánál a telepítő magától visszaállította a fájlokat, kézi megszakítás után pedig az eltávolítás hozta helyre őket. Ezek a parancssori próbák mesterséges tesztadatokkal és szimulált fordítással futottak. A fájlok épségét vizsgáltuk, nem a fordítás minőségét vagy a játék működését."
+      }
+    },
     {
       "id": "2026-12-16-offline-pretranslation",
       "date": "2026-12-16",
