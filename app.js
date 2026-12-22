@@ -19,7 +19,20 @@ const hu = {
  ariaRoadmap:'Ütemterv mérföldkövei',ariaDevlog:'Legfrissebb fejlesztési bejegyzés',ariaArchive:'Korábbi fejlesztési bejegyzések',ariaLegend:'Állapotok jelentése',
  supportKicker:'A PROJEKT TÁMOGATÁSA',supportTitle:'Segíts közelebb hozni<br><em>a játékokat mindenkihez.</em>',supportIntro:'Az ATZLOC egy független, aktív fejlesztés alatt álló projekt. Ha számodra is fontos, hogy a játékok honosítása elérhetőbbé váljon, önkéntes támogatásoddal segítheted a fejlesztést és a tesztelést.',supportPaypal:'Támogatás PayPalon',supportNote:'A támogatás teljesen önkéntes. Nem vásárlás, nem licenc, nem alfa-meghívó, és nem jelent ígéretet kiadási időpontra.',supportUseTitle:'Mire fordítható a támogatásod?',support1Title:'Fejlesztés és kompatibilitás',support1Desc:'Fájlformátum-adapterek, automatizálás és egyszerűbb kezelhetőség.',support2Title:'Tesztelés és minőség',support2Desc:'AI-fordítási mérések, valódi játékokkal végzett ellenőrzések és stabilitás.',support3Title:'A projekt infrastruktúrája',support3Desc:'Tárhely, fejlesztési erőforrások és az ATZLOC működéséhez szükséges eszközök.',
  partnershipTitle:'Dolgozzunk együtt.',partnershipIntro:'Szívesen egyeztetünk játékfejlesztőkkel, honosítási szakemberekkel, technológiai partnerekkel és támogatókkal, akiknek hozzánk hasonlóan fontos a játékok hozzáférhetőbbé tétele. Az ATZLOC jelenleg is fejlesztés alatt áll.',partnershipContact:'Együttműködési megkeresések',contactSend:'E-mail küldése',contactCopy:'E-mail-cím másolása',contactCopied:'E-mail-cím a vágólapra másolva.',contactCopyFailed:'A másolás nem sikerült. Jelöld ki és másold ki a fenti e-mail-címet.',
- faqKicker:'JÓ TUDNI',faqTitle:'Gyakran ismételt<br>kérdések.',q1:'Minden játékkal működik az ATZLOC?',a1:'Nem. A kompatibilitás a játékmotortól, fájlformátumtól és az elérhető adapterektől függ. A játék és verzió támogatását honosítás előtt ellenőrizni kell.',q2:'Több AI-fiókra van szükségem?',a2:'A tervezett alapfolyamat egyetlen megfelelő, csatlakoztatott AI-fiókkal működik. Több szolgáltató használata opcionális. A limitek és költségek a szolgáltatótól függenek.',q3:'Ez egy online fordítószolgáltatás?',a3:'Az ATZLOC asztali honosítási projekt. A helyi folyamat készíti elő és kezeli a játékfájlokat; a fordításhoz szükséges szöveg és kontextus a kiválasztott AI-szolgáltatóhoz kerülhet.',q4:'Már letölthetem a programot?',a4:'Nyilvánosan még nem. A projekt stabilizálása zajlik. A szélesebb elérhetőség előtt zárt tesztelést tervezünk.',footerText:'Független játék-honosítási projekt.'
+ faqKicker:'JÓ TUDNI',faqTitle:'Gyakran ismételt<br>kérdések.',q1:'Minden játékkal működik az ATZLOC?',a1:'Nem. A kompatibilitás a játékmotortól, fájlformátumtól és az elérhető adapterektől függ. A játék és verzió támogatását honosítás előtt ellenőrizni kell.',q2:'Több AI-fiókra van szükségem?',a2:'A tervezett alapfolyamat egyetlen megfelelő, csatlakoztatott AI-fiókkal működik. Több szolgáltató használata opcionális. A limitek és költségek a szolgáltatótól függenek.',q3:'Ez egy online fordítószolgáltatás?',a3:'Az ATZLOC asztali honosítási projekt. A helyi folyamat készíti elő és kezeli a játékfájlokat; a fordításhoz szükséges szöveg és kontextus a kiválasztott AI-szolgáltatóhoz kerülhet.',q4:'Már letölthetem a programot?',a4:'Nyilvánosan még nem. A projekt stabilizálása zajlik. A szélesebb elérhetőség előtt zárt tesztelést tervezünk.',footerText:'Független játék-honosítási projekt.', navHome:'Főoldal',howPageLink:'A folyamat részletes bemutatása',faqPageLink:'Ugrás a GYIK oldalra',
+ howKicker:'HOGYAN MŰKÖDIK AZ ATZLOC?',howTitle:'AI-támogatott PC-játékfordítás,<br><em>végigvezetett folyamattal.</em>',howLead:'Az ATZLOC egy AI-támogatott asztali alkalmazás PC-játékok honosításához. Válassz egy támogatott játékot, csatlakoztasd a saját AI-fiókodat, és bízd az ATZLOC-ra a technikai folyamatot — programozói tudás, kézi promptolás és több AI-előfizetés nélkül.',
+ howStepsTitle:'Három lépés a játéktól a fordításig',howStep1Text:'Használd a már meglévő, megfelelő AI-fiókodat. A tervezett alapfolyamat egyetlen csatlakoztatott AI-fiókkal működik; több szolgáltató használata opcionális, a limitek és költségek a szolgáltatótól függenek.',
+ howStep2Text:'A telepített, támogatott játék kiválasztása és felmérése: a fájlok, a formátum és a célnyelv azonosítása. A kompatibilitás a játékmotortól, fájlformátumtól és az elérhető adapterektől függ, ezért a játék és verzió támogatását honosítás előtt ellenőrizni kell.',
+ howStep3Text:'Vezérelt folyamat haladásjelzéssel és ellenőrzéssel. A fordítások szerkezetét és minőségét ellenőrizzük, mielőtt a játékba kerülnek, a folyamat pedig a haladás megőrzésére és a megszakítások vagy szolgáltatói limitek utáni biztonságos folytatásra épül.',
+ howHandlesTitle:'Mit kezel az ATZLOC helyetted?',howHandlesIntro:'Az ATZLOC célja a honosítás teljes folyamatának vezérlése, nem minden művelet átadása a nyelvi modellnek: AI a nyelvhez, kód minden máshoz.',
+ howLimitsTitle:'Kompatibilitás és korlátok',howLimitsText:'Az ATZLOC nem minden játékkal működik. Egy formátum vagy platform csak valós fájlokon végzett ellenőrzés után számít támogatottnak, és a funkciókat csak igazolás után írjuk le elérhetőként. Ez asztali honosítási projekt, nem online fordítószolgáltatás: a helyi folyamat készíti elő és kezeli a játékfájlokat, a fordításhoz szükséges szöveg és kontextus pedig a kiválasztott AI-szolgáltatóhoz kerülhet.',
+ howStatusTitle:'Jelenlegi állapot',howStatusText:'Az ATZLOC aktív fejlesztés alatt áll, alfa előtti állapotban. Nyilvános letöltés, fizetős licenc vagy alfa-jelentkezés még nincs; a következő mérföldkő a stabil, teljes fordítási folyamat, majd a valódi felhasználókkal végzett zárt alfa. A kiadási dátumot és kompatibilitást a tesztelés után közöljük.',
+ howNextTitle:'További kérdések',howNextText:'A leggyakoribb kérdésekre — kompatibilitás, AI-fiókok, letöltés — a GYIK oldal válaszol. A fejlesztés állását az ütemterv és a fejlesztési napló mutatja a főoldalon.',
+ faqPageKicker:'GYAKRAN ISMÉTELT KÉRDÉSEK',faqPageTitle:'Kérdések az<br><em>ATZLOC-ról.</em>',faqPageLead:'Kompatibilitás, AI-fiókok, letöltés és támogatás — a leggyakoribb kérdések az AI-támogatott PC-játékfordításról és az ATZLOC jelenlegi állapotáról.',
+ q5:'A támogatás vásárlás vagy licenc?',a5:'Nem. A támogatás teljesen önkéntes, és nem vásárlás, nem licenc, nem alfa-meghívó, és nem jelent ígéretet kiadási időpontra.',
+ q6:'Hogyan léphetek kapcsolatba a projekttel?',a6:'Együttműködési és partneri megkereséseket a contact@atzloc.com címen fogadunk. Szívesen egyeztetünk játékfejlesztőkkel, honosítási szakemberekkel, technológiai partnerekkel és támogatókkal.',
+ faqNextTitle:'Hogyan működik mindez?',faqNextText:'A folyamat lépéseit — AI-csatlakoztatás, játékválasztás, fordítás és ellenőrzés — a Hogyan működik oldal mutatja be részletesen.',
+ breadcrumbHome:'Főoldal',breadcrumbHow:'Hogyan működik?',breadcrumbFaq:'GYIK'
 };
 const en = {}; const enSource=document.getElementById('i18n-en');
 if(enSource)Object.assign(en,JSON.parse(enSource.textContent));else document.querySelectorAll('[data-t]').forEach(el=>{en[el.dataset.t]=el.innerHTML;});
@@ -106,6 +119,7 @@ function loadDevelopment(){
  fetch('/development.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
  .then(d=>{devData=d;devFailed=false;}).catch(()=>{devData=null;devFailed=true;}).finally(renderDevelopment);
 }
+const isHome=['/','/hu/','/index.html','/hu/index.html'].includes(location.pathname);
 const pageLang=document.documentElement.lang==='hu'?'hu':'en';
 const queryLang=new URLSearchParams(location.search).get('lang');
 lang=pageLang;
@@ -114,6 +128,7 @@ else if(pageLang==='en'){try{const saved=localStorage.getItem('atzloc-language')
 function selectStep(index,focus=false){
  active=index;const tabs=[...document.querySelectorAll('[data-step]')];tabs.forEach((t,i)=>{t.classList.toggle('active',i===index);t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
  const info=steps[index], img=document.querySelector('#workflow-image'), cap=document.querySelector('#workflow-caption');
+ if(!img||!cap||!document.querySelector('#workflow-panel'))return;
  img.src=info.src;img.alt=info[lang];cap.dataset.t=info.caption;cap.textContent=(lang==='hu'?hu:en)[info.caption];document.querySelector('#workflow-panel').setAttribute('aria-labelledby','tab-'+index);if(focus)tabs[index].focus();
 }
 const contactCopyButton=document.querySelector('#copy-contact-email');
@@ -121,6 +136,7 @@ const contactEmail=document.querySelector('#contact-email');
 const contactCopyStatus=document.querySelector('#contact-copy-status');
 let contactCopyState=null;
 function renderContactCopyStatus(){
+ if(!contactCopyStatus)return;
  const dict=lang==='hu'?hu:en;
  contactCopyStatus.textContent=contactCopyState?dict[contactCopyState]:'';
 }
@@ -134,8 +150,7 @@ async function copyContactEmail(){
  }
  renderContactCopyStatus();
 }
-contactCopyButton.addEventListener('click',copyContactEmail);
-contactCopyButton.hidden=false;
+if(contactCopyButton&&contactEmail&&contactCopyStatus){contactCopyButton.addEventListener('click',copyContactEmail);contactCopyButton.hidden=false;}
 function syncStructuredData(l,dict){
  const node=document.querySelector('script[type="application/ld+json"]');if(!node)return;
  try{
@@ -169,11 +184,10 @@ function setLanguage(l){
  syncStructuredData(l,dict);
  try{localStorage.setItem('atzloc-language',l);}catch{}try{document.cookie='atzloc_lang='+encodeURIComponent(l)+'; Path=/; Max-Age=31536000; SameSite=Lax';}catch{}renderContactCopyStatus();selectStep(active);if(devData||devFailed)renderDevelopment();
 }
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();setLanguage(b.dataset.lang);}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(!isHome){try{localStorage.setItem('atzloc-language',b.dataset.lang);}catch{}try{document.cookie='atzloc_lang='+encodeURIComponent(b.dataset.lang)+'; Path=/; Max-Age=31536000; SameSite=Lax';}catch{}return;}e.preventDefault();setLanguage(b.dataset.lang);}));
 document.querySelectorAll('[data-step]').forEach(b=>{b.addEventListener('click',()=>selectStep(Number(b.dataset.step)));b.addEventListener('keydown',e=>{let i=active;if(e.key==='ArrowDown'||e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();selectStep(i,true);});});
 const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
-setLanguage(lang);
-loadDevelopment();
+if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+if(nav)nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
+if(isHome){setLanguage(lang);loadDevelopment();}

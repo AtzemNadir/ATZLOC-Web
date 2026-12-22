@@ -231,6 +231,16 @@ try {
     check(`${lng}: pre-rendered markup matches the JS render`, pre.diff.length === 0, pre.diff.join(","));
   }
 
+  // Content pages: crawlable EN/HU pairs with paired language links
+  for (const [path, lng, pair] of [["how-it-works/", "en", "/hu/hogyan-mukodik/"], ["hu/hogyan-mukodik/", "hu", "/how-it-works/"], ["faq/", "en", "/hu/gyik/"], ["hu/gyik/", "hu", "/faq/"]]) {
+    await send("Page.navigate", { url: base + path }); await sleep(700);
+    const page = await evaluate(`(() => ({ lang: document.documentElement.lang, h1: document.querySelector('h1')?.textContent.trim().length || 0,
+      pair: document.querySelector('[data-lang=${lng === "en" ? "hu" : "en"}]')?.getAttribute('href'),
+      canonical: document.querySelector('link[rel=canonical]')?.href,
+      overflow: document.documentElement.scrollWidth <= innerWidth }))()`);
+    check(`content page /${path} (${lng})`, page.lang === lng && page.h1 > 5 && page.pair === pair && page.canonical === "https://atzloc.com/" + path && page.overflow, JSON.stringify(page));
+  }
+
   // Network: only same-origin requests, no third-party/analytics
   const foreign = [...new Set(requests.filter(u => !u.startsWith(base) && !u.startsWith("data:") && u !== "about:blank"))];
   check("no third-party network requests", foreign.length === 0, foreign.join(","));

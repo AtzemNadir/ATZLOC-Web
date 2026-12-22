@@ -62,7 +62,11 @@ function makeReq(path, headers = {}) {
 const query = "?utm_source=demo&tag=a%2Bb&tag=test";
 const headers = { "CF-IPCountry": "HU", "User-Agent": "Mozilla/5.0" };
 const assets = { ASSETS: { fetch: () => new Response("EN") } };
-for (const [path, destination] of [["/hu", "/hu/"], ["/hu/index.html", "/hu/"], ["/index.html", "/"]]) {
+for (const [path, destination] of [["/hu", "/hu/"], ["/hu/index.html", "/hu/"], ["/index.html", "/"],
+  ["/how-it-works", "/how-it-works/"], ["/how-it-works/index.html", "/how-it-works/"],
+  ["/faq", "/faq/"], ["/faq/index.html", "/faq/"],
+  ["/hu/hogyan-mukodik", "/hu/hogyan-mukodik/"], ["/hu/hogyan-mukodik/index.html", "/hu/hogyan-mukodik/"],
+  ["/hu/gyik", "/hu/gyik/"], ["/hu/gyik/index.html", "/hu/gyik/"]]) {
   const res = await worker.fetch(makeReq(path + query, headers), assets);
   assert.equal(res.status, 301);
   assert.equal(res.headers.get("Location"), "https://atzloc.com" + destination + query);
