@@ -102,6 +102,18 @@ export default {
       "/faq": "/faq/", "/faq/index.html": "/faq/",
       "/hu/hogyan-mukodik": "/hu/hogyan-mukodik/", "/hu/hogyan-mukodik/index.html": "/hu/hogyan-mukodik/",
       "/hu/gyik": "/hu/gyik/", "/hu/gyik/index.html": "/hu/gyik/",
+      "/devlog": "/devlog/", "/devlog/index.html": "/devlog/",
+      "/hu/devlog": "/hu/devlog/", "/hu/devlog/index.html": "/hu/devlog/",
+      "/devlog/restoring-original-game-files": "/devlog/restoring-original-game-files/", "/devlog/restoring-original-game-files/index.html": "/devlog/restoring-original-game-files/",
+      "/hu/devlog/eredeti-jatekfajlok-visszaallitasa": "/hu/devlog/eredeti-jatekfajlok-visszaallitasa/", "/hu/devlog/eredeti-jatekfajlok-visszaallitasa/index.html": "/hu/devlog/eredeti-jatekfajlok-visszaallitasa/",
+      "/devlog/offline-pre-translation-desktop-app": "/devlog/offline-pre-translation-desktop-app/", "/devlog/offline-pre-translation-desktop-app/index.html": "/devlog/offline-pre-translation-desktop-app/",
+      "/hu/devlog/offline-eloforditas-asztali-alkalmazas": "/hu/devlog/offline-eloforditas-asztali-alkalmazas/", "/hu/devlog/offline-eloforditas-asztali-alkalmazas/index.html": "/hu/devlog/offline-eloforditas-asztali-alkalmazas/",
+      "/devlog/efficient-text-extraction-ai-translation": "/devlog/efficient-text-extraction-ai-translation/", "/devlog/efficient-text-extraction-ai-translation/index.html": "/devlog/efficient-text-extraction-ai-translation/",
+      "/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas": "/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/", "/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/index.html": "/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/",
+      "/devlog/automated-desktop-app-validation": "/devlog/automated-desktop-app-validation/", "/devlog/automated-desktop-app-validation/index.html": "/devlog/automated-desktop-app-validation/",
+      "/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese": "/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/", "/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/index.html": "/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/",
+      "/devlog/atzloc-com-website-live": "/devlog/atzloc-com-website-live/", "/devlog/atzloc-com-website-live/index.html": "/devlog/atzloc-com-website-live/",
+      "/hu/devlog/atzloc-com-weboldal-elerheto": "/hu/devlog/atzloc-com-weboldal-elerheto/", "/hu/devlog/atzloc-com-weboldal-elerheto/index.html": "/hu/devlog/atzloc-com-weboldal-elerheto/",
     }[url.pathname];
     if (canonicalPath) {
       const target = new URL(canonicalPath + url.search, url.origin);

@@ -148,3 +148,15 @@
 .page-faq summary{font-size:1.05rem}
 @media(max-width:1050px){.content-grid{grid-template-columns:1fr}.content-columns{grid-template-columns:1fr;gap:36px}}
 @media(max-width:760px){.page-hero{padding:48px 0 40px}.content-card{padding:20px}}
+
+/* Devlog index and entry pages (/devlog/, /hu/devlog/ and entries) */
+.devlog-entry-title{font-size:1.18rem}
+.devlog-entry-title a:hover{color:var(--gold)}
+.devlog-post-title{font-size:clamp(2.2rem,4.5vw,3.8rem);max-width:900px}
+.devlog-post-meta{color:var(--gold);font-size:.92rem;font-weight:650;margin-top:20px}
+.devlog-post{max-width:760px}
+.devlog-post p{color:var(--muted);font-size:1.05rem;line-height:1.75}
+.devlog-post-nav{flex-wrap:wrap}
+.devlog-all{margin-top:18px}
+.devlog-post-nav .button{white-space:normal;text-align:center}
+@media(max-width:760px){.devlog-post-nav{flex-direction:column;align-items:stretch}}

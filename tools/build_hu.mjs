@@ -9,6 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { renderDevelopment } from "./render_dev.mjs";
+import { renderDevlogPages } from "./render_devlog.mjs";
 import { PAGES, SITE, renderSitemap } from "./pages.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -220,6 +221,10 @@ for (const def of PAGE_DEFS) {
   totalStrings += count;
   outputs.push({ path: join(ROOT, def.out), content: html, label: def.out });
 }
+// Devlog index + entry pages (EN/HU) generated from development.json.
+for (const page of renderDevlogPages(data)) {
+  outputs.push({ path: join(ROOT, page.path), content: page.content, label: page.path });
+}
 // Sitemap from the registry (home lastmod follows development.json).
 outputs.push({ path: join(ROOT, "sitemap.xml"), content: renderSitemap(data.updated), label: "sitemap.xml" });
 
@@ -235,5 +240,5 @@ if (check) {
       console.log(`wrote ${o.label}`);
     }
   }
-  console.log(`OK generated ${PAGE_DEFS.length} Hungarian pages (${totalStrings} strings translated) + sitemap.xml`);
+  console.log(`OK generated ${PAGE_DEFS.length} Hungarian pages (${totalStrings} strings translated) + devlog pages + sitemap.xml`);
 }

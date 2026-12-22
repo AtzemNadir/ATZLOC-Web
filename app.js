@@ -15,7 +15,7 @@ const hu = {
  roadmapKicker:'ÜTEMTERV',roadmapTitle:'Mérföldkövek,<br>nem százalékok.',roadmapIntro:'Nyisd le a mappákat, és nézd meg, mi működik már, és mit kell még tesztelnünk. Az aktuális mérföldkövet nyitva találod.',
  st_planned:'Tervezett',st_planned_d:'Későbbre ütemezve, a munka még nem kezdődött el.',st_in_progress:'Folyamatban',st_in_progress_d:'Most készül vagy tesztelés alatt áll.',st_implemented:'Megvalósítva',st_implemented_d:'Elkészült, de még nincs teljesen igazolva.',st_verified:'Igazolva',st_verified_d:'Tesztek vagy valós ellenőrzések megerősítették.',st_available:'Elérhető',st_available_d:'A felhasználók számára kiadva.',
  philoKicker:'PROJEKTFILOZÓFIA',philoQuote:'„A felhasználó az ATZLOC-ot irányítja.<br>Az ATZLOC irányítja az AI-t.”',philo1Title:'Egy AI elég',philo1Desc:'A cél a teljes folyamat egyetlen támogatott AI-fiókkal.',philo2Title:'Egyszerű használat',philo2Desc:'Végigvezetett lépések promptok, szkriptek és fájlbűvészkedés helyett.',philo3Title:'Független natív alkalmazás',philo3Desc:'Asztali program, amely a saját fájljaidon, a saját gépeden dolgozik.',philo4Title:'Ellenőrzött honosítás',philo4Desc:'A fordítások szerkezetét és minőségét ellenőrizzük, mielőtt a játékba kerülnek.',philoNote:'Ezek fejlesztési célok. Egy funkciót csak igazolás után írunk le elérhetőként.',
- devlogKicker:'FEJLESZTÉSI NAPLÓ',devlogTitle:'Hírek<br>a műhelyből.',devlogIntro:'A legfrissebb mérföldkő, a korábbi bejegyzések pedig az archívumban.',devlogArchive:'Korábbi bejegyzések',
+ devlogKicker:'FEJLESZTÉSI NAPLÓ',devlogTitle:'Hírek<br>a műhelyből.',devlogIntro:'A legfrissebb bejegyzés, a korábbiak pedig a fejlesztési napló oldalán.',devlogReadEntry:'A teljes bejegyzés',devlogAllLink:'Összes fejlesztési bejegyzés',devlogArchive:'Korábbi bejegyzések',
  ariaRoadmap:'Ütemterv mérföldkövei',ariaDevlog:'Legfrissebb fejlesztési bejegyzés',ariaArchive:'Korábbi fejlesztési bejegyzések',ariaLegend:'Állapotok jelentése',
  supportKicker:'A PROJEKT TÁMOGATÁSA',supportTitle:'Segíts közelebb hozni<br><em>a játékokat mindenkihez.</em>',supportIntro:'Az ATZLOC egy független, aktív fejlesztés alatt álló projekt. Ha számodra is fontos, hogy a játékok honosítása elérhetőbbé váljon, önkéntes támogatásoddal segítheted a fejlesztést és a tesztelést.',supportPaypal:'Támogatás PayPalon',supportNote:'A támogatás teljesen önkéntes. Nem vásárlás, nem licenc, nem alfa-meghívó, és nem jelent ígéretet kiadási időpontra.',supportUseTitle:'Mire fordítható a támogatásod?',support1Title:'Fejlesztés és kompatibilitás',support1Desc:'Fájlformátum-adapterek, automatizálás és egyszerűbb kezelhetőség.',support2Title:'Tesztelés és minőség',support2Desc:'AI-fordítási mérések, valódi játékokkal végzett ellenőrzések és stabilitás.',support3Title:'A projekt infrastruktúrája',support3Desc:'Tárhely, fejlesztési erőforrások és az ATZLOC működéséhez szükséges eszközök.',
  partnershipTitle:'Dolgozzunk együtt.',partnershipIntro:'Szívesen egyeztetünk játékfejlesztőkkel, honosítási szakemberekkel, technológiai partnerekkel és támogatókkal, akiknek hozzánk hasonlóan fontos a játékok hozzáférhetőbbé tétele. Az ATZLOC jelenleg is fejlesztés alatt áll.',partnershipContact:'Együttműködési megkeresések',contactSend:'E-mail küldése',contactCopy:'E-mail-cím másolása',contactCopied:'E-mail-cím a vágólapra másolva.',contactCopyFailed:'A másolás nem sikerült. Jelöld ki és másold ki a fenti e-mail-címet.',
@@ -44,6 +44,9 @@ const steps=[
 ];
 let lang='en', active=0, devData=null, devFailed=false;
 const STATUSES=['planned','in_progress','implemented','verified','available'];
+// Devlog entry pages (registry: tools/pages.mjs); homepage entries link to them.
+const DEVLOG_PATHS={'2026-12-22-package-safety':['/devlog/restoring-original-game-files/','/hu/devlog/eredeti-jatekfajlok-visszaallitasa/'],'2026-12-16-offline-pretranslation':['/devlog/offline-pre-translation-desktop-app/','/hu/devlog/offline-eloforditas-asztali-alkalmazas/'],'2026-12-14-efficient-localization':['/devlog/efficient-text-extraction-ai-translation/','/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/'],'2026-12-13-automated-validation':['/devlog/automated-desktop-app-validation/','/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/'],'2026-12-13-website-live':['/devlog/atzloc-com-website-live/','/hu/devlog/atzloc-com-weboldal-elerheto/']};
+const excerptOf=text=>String(text).split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ])/)[0].trim();
 const isDate=v=>{
  if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
  const date=new Date(v+'T00:00:00Z');
@@ -93,12 +96,15 @@ function renderDevelopment(){
  entries.forEach((e,index)=>{
   const li=el('li',index===0?'devlog-entry':'archive-entry'),t=el('time',null,fmtDate(e.date)),body=el('div',index===0?null:'archive-body');t.dateTime=e.date;li.id='log-'+String(e.id||e.date);
   const title=pick(e.title,lang),txt=pick(e.body,lang),a=safeLink(e.link,lang);
+  const entryPaths=DEVLOG_PATHS[e.id];
+  const readP=entryPaths?el('p'):null;
+  if(readP){const read=el('a','text-link',dict.devlogReadEntry||'Read the full update');read.href=entryPaths[lang==='hu'?1:0];read.dataset.pathEn=entryPaths[0];read.dataset.pathHu=entryPaths[1];readP.append(read);}
   if(index===0){
-   body.append(el('h3',null,title));if(txt)body.append(el('p',null,txt));if(a)body.append(a);
+   body.append(el('h3',null,title));if(txt)body.append(el('p',null,txt));if(a)body.append(a);if(readP)body.append(readP);
    li.append(t,body);devlogEl.append(li);
   }else{
    const detail=el('details'),summary=el('summary');summary.append(t,el('span','archive-title',title));detail.append(summary);
-   if(txt)body.append(el('p',null,txt));if(a)body.append(a);detail.append(body);
+   if(txt)body.append(el('p',null,excerptOf(txt)));if(a)body.append(a);if(readP)body.append(readP);detail.append(body);
    detail.open=opened.has(li.id);li.append(detail);archiveList.append(li);
   }
  });

@@ -2,6 +2,8 @@
 // crawlable without JavaScript. Mirrors renderDevelopment() in app.js: the client re-renders the
 // same markup after loading development.json, so both must stay in step (tests compare them).
 // Used by tools/build_hu.mjs for index.html (en) and hu/index.html (hu).
+import { PAGES } from "./pages.mjs";
+import { excerpt } from "./render_devlog.mjs";
 
 const STATUSES = ["planned", "in_progress", "implemented", "verified", "available"];
 const isDate = v => {
@@ -65,9 +67,13 @@ export function renderDevelopment(html, data, lang, statusLabels) {
       + (desc ? `<p>${esc(desc)}</p>` : "") + (ev ? `<p class="evidence">${esc(ev)}</p>` : "") + safeLink(i.link, lang) + `</details></li>`;
   }).join("");
   const time = e => `<time datetime="${e.date}">${esc(fmtDate(e.date, lang))}</time>`;
-  const body = e => { const t = pick(e.body, lang); return (t ? `<p>${esc(t)}</p>` : "") + safeLink(e.link, lang); };
+  const readLabel = lang === "hu" ? "A teljes bejegyzés" : "Read the full update";
+  // data-path pair lets the homepage language switch retarget the link (app.js mirrors this markup).
+  const readLink = e => { const page = PAGES.find(p => p.entryId === e.id); return page ? `<p><a class="text-link" href="${page[lang]}" data-path-en="${page.en}" data-path-hu="${page.hu}">${readLabel}</a></p>` : ""; };
+  const body = e => { const t = pick(e.body, lang); return (t ? `<p>${esc(t)}</p>` : "") + safeLink(e.link, lang) + readLink(e); };
+  const teaser = e => { const t = pick(e.body, lang); return (t ? `<p>${esc(excerpt(t))}</p>` : "") + safeLink(e.link, lang) + readLink(e); };
   const latest = entries.slice(0, 1).map(e => `<li class="devlog-entry" id="log-${e.id}">${time(e)}<div><h3>${esc(pick(e.title, lang))}</h3>${body(e)}</div></li>`).join("");
-  const archive = entries.slice(1).map(e => `<li class="archive-entry" id="log-${e.id}"><details><summary>${time(e)}<span class="archive-title">${esc(pick(e.title, lang))}</span></summary><div class="archive-body">${body(e)}</div></details></li>`).join("");
+  const archive = entries.slice(1).map(e => `<li class="archive-entry" id="log-${e.id}"><details><summary>${time(e)}<span class="archive-title">${esc(pick(e.title, lang))}</span></summary><div class="archive-body">${teaser(e)}</div></details></li>`).join("");
   const cur = items.find(i => i.id === d.current && i.status === "in_progress");
 
   let out = setInner(html, "roadmap-list", roadmap);

@@ -8,6 +8,13 @@ export const PAGES = [
   { id: "home", en: "/", hu: "/hu/", lastmod: "2026-12-22" },
   { id: "how-it-works", en: "/how-it-works/", hu: "/hu/hogyan-mukodik/", lastmod: "2026-12-22" },
   { id: "faq", en: "/faq/", hu: "/hu/gyik/", lastmod: "2026-12-22" },
+  { id: "devlog", en: "/devlog/", hu: "/hu/devlog/", lastmod: "2026-12-22" },
+  // Devlog entries: entryId matches development.json; lastmod is the entry date.
+  { id: "devlog-restoring-original-game-files", entryId: "2026-12-22-package-safety", en: "/devlog/restoring-original-game-files/", hu: "/hu/devlog/eredeti-jatekfajlok-visszaallitasa/", lastmod: "2026-12-22" },
+  { id: "devlog-offline-pre-translation", entryId: "2026-12-16-offline-pretranslation", en: "/devlog/offline-pre-translation-desktop-app/", hu: "/hu/devlog/offline-eloforditas-asztali-alkalmazas/", lastmod: "2026-12-16" },
+  { id: "devlog-efficient-extraction", entryId: "2026-12-14-efficient-localization", en: "/devlog/efficient-text-extraction-ai-translation/", hu: "/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/", lastmod: "2026-12-14" },
+  { id: "devlog-automated-validation", entryId: "2026-12-13-automated-validation", en: "/devlog/automated-desktop-app-validation/", hu: "/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/", lastmod: "2026-12-13" },
+  { id: "devlog-website-live", entryId: "2026-12-13-website-live", en: "/devlog/atzloc-com-website-live/", hu: "/hu/devlog/atzloc-com-weboldal-elerheto/", lastmod: "2026-12-13" },
 ];
 
 export function renderSitemap(homeLastmod) {

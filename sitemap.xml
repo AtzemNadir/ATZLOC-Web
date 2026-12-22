@@ -42,4 +42,88 @@
     <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/gyik/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/faq/"/>
   </url>
+  <url>
+    <loc>https://atzloc.com/devlog/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/devlog/restoring-original-game-files/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/restoring-original-game-files/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/eredeti-jatekfajlok-visszaallitasa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/restoring-original-game-files/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/eredeti-jatekfajlok-visszaallitasa/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/restoring-original-game-files/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/eredeti-jatekfajlok-visszaallitasa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/restoring-original-game-files/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/devlog/offline-pre-translation-desktop-app/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/offline-pre-translation-desktop-app/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/offline-eloforditas-asztali-alkalmazas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/offline-pre-translation-desktop-app/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/offline-eloforditas-asztali-alkalmazas/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/offline-pre-translation-desktop-app/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/offline-eloforditas-asztali-alkalmazas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/offline-pre-translation-desktop-app/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/devlog/efficient-text-extraction-ai-translation/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/efficient-text-extraction-ai-translation/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/efficient-text-extraction-ai-translation/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/efficient-text-extraction-ai-translation/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/hatekonyabb-szovegkinyeres-ai-forditas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/efficient-text-extraction-ai-translation/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/devlog/automated-desktop-app-validation/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/automated-desktop-app-validation/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/automated-desktop-app-validation/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/automated-desktop-app-validation/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/asztali-alkalmazas-automatizalt-ellenorzese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/automated-desktop-app-validation/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/devlog/atzloc-com-website-live/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/atzloc-com-website-live/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/atzloc-com-weboldal-elerheto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/atzloc-com-website-live/"/>
+  </url>
+  <url>
+    <loc>https://atzloc.com/hu/devlog/atzloc-com-weboldal-elerheto/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atzloc.com/devlog/atzloc-com-website-live/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://atzloc.com/hu/devlog/atzloc-com-weboldal-elerheto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atzloc.com/devlog/atzloc-com-website-live/"/>
+  </url>
 </urlset>

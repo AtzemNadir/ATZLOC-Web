@@ -241,7 +241,7 @@ try {
   }
 
   // Content pages: crawlable EN/HU pairs with paired language links
-  for (const [path, lng, pair] of [["how-it-works/", "en", "/hu/hogyan-mukodik/"], ["hu/hogyan-mukodik/", "hu", "/how-it-works/"], ["faq/", "en", "/hu/gyik/"], ["hu/gyik/", "hu", "/faq/"]]) {
+  for (const [path, lng, pair] of [["how-it-works/", "en", "/hu/hogyan-mukodik/"], ["hu/hogyan-mukodik/", "hu", "/how-it-works/"], ["faq/", "en", "/hu/gyik/"], ["hu/gyik/", "hu", "/faq/"], ["devlog/", "en", "/hu/devlog/"], ["hu/devlog/", "hu", "/devlog/"], ["devlog/restoring-original-game-files/", "en", "/hu/devlog/eredeti-jatekfajlok-visszaallitasa/"], ["hu/devlog/eredeti-jatekfajlok-visszaallitasa/", "hu", "/devlog/restoring-original-game-files/"]]) {
     await send("Page.navigate", { url: base + path }); await sleep(700);
     for (const width of [1440, 390, 360]) {
       await size(width, 900, width < 768); await sleep(180);
@@ -254,11 +254,11 @@ try {
   }
   await size(1440, 900);
 
-  // Check raw HTML as delivered to crawlers on all six paths.
+  // Check raw HTML as delivered to crawlers on all eighteen paths.
   const schemaIssues = await evaluate(`(async () => {
     const xml = new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(), 'application/xml');
     const urls = [...xml.querySelectorAll('loc')].map(e => e.textContent);
-    const issues = new Set(urls).size === 6 ? [] : ['sitemap count'];
+    const issues = new Set(urls).size === 18 ? [] : ['sitemap count'];
     for (const url of urls) {
       const doc = new DOMParser().parseFromString(await (await fetch(new URL(url).pathname)).text(), 'text/html');
       const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
