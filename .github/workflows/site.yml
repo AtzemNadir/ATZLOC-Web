@@ -21,7 +21,7 @@ jobs:
           node-version: 22
       - name: Data schema and public-content rules
         run: python3 tools/check_data.py development.json
-      - name: Generated Hungarian page is up to date
+      - name: Generated pages and sitemap are up to date
         run: node tools/build_hu.mjs --check
       - name: Worker locale tests
         run: node tests/worker_test.mjs
@@ -30,7 +30,7 @@ jobs:
           python3 -c "import xml.dom.minidom; xml.dom.minidom.parse('sitemap.xml')"
           python3 - <<'PY'
           import json, re
-          for f in ["index.html", "hu/index.html"]:
+          for f in ["index.html", "hu/index.html", "how-it-works/index.html", "hu/hogyan-mukodik/index.html", "faq/index.html", "hu/gyik/index.html"]:
               s = open(f, encoding="utf-8").read()
               blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
               assert blocks, f + ": no JSON-LD"
@@ -61,7 +61,7 @@ jobs:
       - name: Smoke test live site
         run: |
           sleep 10
-          for u in https://atzloc.com/ https://atzloc.com/hu/ https://atzloc.com/development.json https://atzloc.com/sitemap.xml https://atzloc.com/api/locale; do
+          for u in https://atzloc.com/ https://atzloc.com/hu/ https://atzloc.com/how-it-works/ https://atzloc.com/hu/hogyan-mukodik/ https://atzloc.com/faq/ https://atzloc.com/hu/gyik/ https://atzloc.com/development.json https://atzloc.com/sitemap.xml https://atzloc.com/api/locale; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (atzloc-ci)' "$u"); echo "$u $code"; test "$code" = 200
           done
           for u in https://atzloc.com/nincs-ilyen-oldal https://atzloc.com/wrangler.jsonc https://atzloc.com/worker.js https://atzloc.com/tools/build_dist.sh https://atzloc.com/README.md; do

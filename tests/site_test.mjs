@@ -231,15 +231,46 @@ try {
     check(`${lng}: pre-rendered markup matches the JS render`, pre.diff.length === 0, pre.diff.join(","));
   }
 
+  for (const [lng, how, faq, label] of [["en", "/how-it-works/", "/faq/", "FAQ"], ["hu", "/hu/hogyan-mukodik/", "/hu/gyik/", "GYIK"]]) {
+    const links = await evaluate(`(() => {
+      document.querySelector('[data-lang=${lng}]').click();
+      const anchors = [...document.querySelectorAll('a[data-t=howPageLink],a[data-t=faqPageLink],footer a[data-t=navWorkflow],footer a[data-t=navFaq]')];
+      return anchors.map(a => [a.getAttribute('href'), a.textContent.trim()]);
+    })()`);
+    check("localized homepage links " + lng, links.length === 4 && links.every(([href], i) => href === (i % 2 ? faq : how)) && links[3][1] === label, JSON.stringify(links));
+  }
+
   // Content pages: crawlable EN/HU pairs with paired language links
   for (const [path, lng, pair] of [["how-it-works/", "en", "/hu/hogyan-mukodik/"], ["hu/hogyan-mukodik/", "hu", "/how-it-works/"], ["faq/", "en", "/hu/gyik/"], ["hu/gyik/", "hu", "/faq/"]]) {
     await send("Page.navigate", { url: base + path }); await sleep(700);
-    const page = await evaluate(`(() => ({ lang: document.documentElement.lang, h1: document.querySelector('h1')?.textContent.trim().length || 0,
-      pair: document.querySelector('[data-lang=${lng === "en" ? "hu" : "en"}]')?.getAttribute('href'),
-      canonical: document.querySelector('link[rel=canonical]')?.href,
-      overflow: document.documentElement.scrollWidth <= innerWidth }))()`);
-    check(`content page /${path} (${lng})`, page.lang === lng && page.h1 > 5 && page.pair === pair && page.canonical === "https://atzloc.com/" + path && page.overflow, JSON.stringify(page));
+    for (const width of [1440, 390, 360]) {
+      await size(width, 900, width < 768); await sleep(180);
+      const page = await evaluate(`(() => ({ faqLabel: document.querySelector('nav [data-t=navFaq]')?.textContent.trim(), lang: document.documentElement.lang, h1: document.querySelector('h1')?.textContent.trim().length || 0,
+        pair: document.querySelector('[data-lang=${lng === "en" ? "hu" : "en"}]')?.getAttribute('href'),
+        canonical: document.querySelector('link[rel=canonical]')?.href,
+        overflow: document.documentElement.scrollWidth <= innerWidth }))()`);
+      check(`content page /${path} (${lng}, ${width}px)`, page.faqLabel === (lng === "hu" ? "GYIK" : "FAQ") && page.lang === lng && page.h1 > 5 && page.pair === pair && page.canonical === "https://atzloc.com/" + path && page.overflow, JSON.stringify(page));
+    }
   }
+  await size(1440, 900);
+
+  // Check raw HTML as delivered to crawlers on all six paths.
+  const schemaIssues = await evaluate(`(async () => {
+    const xml = new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(), 'application/xml');
+    const urls = [...xml.querySelectorAll('loc')].map(e => e.textContent);
+    const issues = new Set(urls).size === 6 ? [] : ['sitemap count'];
+    for (const url of urls) {
+      const doc = new DOMParser().parseFromString(await (await fetch(new URL(url).pathname)).text(), 'text/html');
+      const graph = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+      const qa = graph.find(e => e['@type'] === 'FAQPage')?.mainEntity || [];
+      const visible = [...doc.querySelectorAll('summary[data-t^="q"]')];
+      if (!graph.length || doc.querySelector('link[rel=canonical]')?.href !== url ||
+          qa.length !== visible.length || qa.some((q,i) => q.name !== visible[i].textContent.trim() ||
+          q.acceptedAnswer.text !== visible[i].nextElementSibling.textContent.trim())) issues.push(url);
+    }
+    return issues;
+  })()`);
+  check("sitemap, canonical and JSON-LD match all pages", schemaIssues.length === 0, JSON.stringify(schemaIssues));
 
   // Network: only same-origin requests, no third-party/analytics
   const foreign = [...new Set(requests.filter(u => !u.startsWith(base) && !u.startsWith("data:") && u !== "about:blank"))];

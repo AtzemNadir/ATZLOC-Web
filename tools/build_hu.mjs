@@ -200,11 +200,21 @@ function buildHungarian(def, srcHtml) {
   return { html, count: r.count };
 }
 
+// Home switches in place. Generate both destinations from the same registry as the sitemap.
+function pairHomeLinks(html) {
+  return html.replace(/<a [^>]*href="([^"]+)"[^>]*>/g, (tag, href) => {
+    const page = PAGES.find(p => p.en !== "/" && p.en === href);
+    if (!page || tag.includes("data-lang=")) return tag;
+    return tag.replace(/ data-path-(en|hu)="[^"]*"/g, "").slice(0, -1)
+      + ` data-path-en="${page.en}" data-path-hu="${page.hu}">`;
+  });
+}
+
 const outputs = []; // {path, content, label}
 let totalStrings = 0;
 for (const def of PAGE_DEFS) {
   const srcBefore = readFileSync(join(ROOT, def.src), "utf8");
-  const srcHtml = def.home ? renderDevelopment(srcBefore, data, "en", enLabels) : srcBefore;
+  const srcHtml = def.home ? pairHomeLinks(renderDevelopment(srcBefore, data, "en", enLabels)) : srcBefore;
   if (def.home && srcBefore !== srcHtml) outputs.push({ path: join(ROOT, def.src), content: srcHtml, label: def.src });
   const { html, count } = buildHungarian(def, srcHtml);
   totalStrings += count;
