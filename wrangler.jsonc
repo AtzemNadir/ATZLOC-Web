@@ -9,7 +9,7 @@
     "directory": "dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/locale", "/", "/index.html"]
+    "run_worker_first": ["/api/locale", "/", "/index.html", "/hu", "/hu/index.html"]
   },
   "routes": [
     { "pattern": "atzloc.com", "custom_domain": true },

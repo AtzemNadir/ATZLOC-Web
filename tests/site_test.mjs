@@ -74,6 +74,17 @@ async function goto(url, lang) {
   if (lang) { await evaluate(`localStorage.setItem('atzloc-language','${lang}')`); await send("Page.reload", {}); await sleep(700); }
 }
 async function shot(file, full = true) {
+  if (/^(desktop|mobile)-(en|hu)-\d+/.test(file)) {
+    const fits = await evaluate(`(() => {
+      const subtitle = document.querySelector('.hero-subtitle');
+      const box = subtitle.getBoundingClientRect();
+      return subtitle.textContent.trim().length > 0 && box.height > 0 &&
+        subtitle.scrollWidth <= subtitle.clientWidth + 1 && box.left >= 0 && box.right <= innerWidth + 1 &&
+        box.top >= subtitle.previousElementSibling.getBoundingClientRect().bottom - 1 &&
+        box.bottom <= subtitle.nextElementSibling.getBoundingClientRect().top + 1;
+    })()`);
+    check("Hero subtitle fits without overlap: " + file, fits);
+  }
   const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: full });
   writeFileSync(join(OUT, file), Buffer.from(r.result.data, "base64"));
 }

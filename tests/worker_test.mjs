@@ -58,4 +58,20 @@ function makeReq(path, headers = {}) {
   assert.equal(res.headers.get("X-Country"), "DE");
 }
 
-console.log("PASS worker_test (5/5)");
+// Canonical and geographic redirects must preserve repeated and encoded query values.
+const query = "?utm_source=demo&tag=a%2Bb&tag=test";
+const headers = { "CF-IPCountry": "HU", "User-Agent": "Mozilla/5.0" };
+const assets = { ASSETS: { fetch: () => new Response("EN") } };
+for (const [path, destination] of [["/hu", "/hu/"], ["/hu/index.html", "/hu/"], ["/index.html", "/"]]) {
+  const res = await worker.fetch(makeReq(path + query, headers), assets);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://atzloc.com" + destination + query);
+}
+const geo = await worker.fetch(makeReq("/" + query, headers), assets);
+assert.equal(geo.status, 302);
+assert.equal(geo.headers.get("Location"), "https://atzloc.com/hu/" + query);
+const manual = await worker.fetch(makeReq("/" + query + "&lang=en", headers), assets);
+assert.equal(manual.status, 200);
+assert.equal(await manual.text(), "EN");
+
+console.log("PASS worker_test: locale detection, canonical redirects, query preservation and manual override");
