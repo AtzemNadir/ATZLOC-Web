@@ -96,7 +96,13 @@ export default {
     }
 
     // Canonical URL redirects: one indexable URL per language (301, query preserved).
-    const canonicalPath = { "/hu": "/hu/", "/hu/index.html": "/hu/", "/index.html": "/" }[url.pathname];
+    const canonicalPath = {
+      "/hu": "/hu/", "/hu/index.html": "/hu/", "/index.html": "/",
+      "/how-it-works": "/how-it-works/", "/how-it-works/index.html": "/how-it-works/",
+      "/faq": "/faq/", "/faq/index.html": "/faq/",
+      "/hu/hogyan-mukodik": "/hu/hogyan-mukodik/", "/hu/hogyan-mukodik/index.html": "/hu/hogyan-mukodik/",
+      "/hu/gyik": "/hu/gyik/", "/hu/gyik/index.html": "/hu/gyik/",
+    }[url.pathname];
     if (canonicalPath) {
       const target = new URL(canonicalPath + url.search, url.origin);
       return new Response(null, { status: 301, headers: { Location: target.toString() } });
