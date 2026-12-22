@@ -76,7 +76,7 @@ html = html.replace(/(<[^>]*\sdata-aria="([^"]+)"[^>]*>)/g, (tag, _t, key) =>
   hu[key] ? tag.replace(/\saria-label="[^"]*"/, ` aria-label="${hu[key]}"`) : tag);
 
 // Language links: HU is the current page
-html = html.replace('<a data-lang="en" href="/" hreflang="en" aria-current="true">', '<a data-lang="en" href="/" hreflang="en">')
+html = html.replace('<a data-lang="en" href="/?lang=en" hreflang="en" aria-current="true">', '<a data-lang="en" href="/?lang=en" hreflang="en">')
            .replace('<a data-lang="hu" href="/hu/" hreflang="hu">', '<a data-lang="hu" href="/hu/" hreflang="hu" aria-current="true">');
 
 // Head
