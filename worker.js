@@ -79,6 +79,18 @@ export function detectLocale(request) {
   return { lang: "en", siteLang: "en", country, source: "default" };
 }
 
+
+// Cache policy. Fingerprinted assets (tools/fingerprint_dist.mjs) are immutable;
+// HTML and data always revalidate so deploys are visible immediately.
+// Direct asset hits get the same policy from _headers; this covers Worker-first paths.
+export function cacheControlFor(pathname) {
+  if (pathname.startsWith("/assets/hashed/")) return "public, max-age=31536000, immutable";
+  if (pathname.startsWith("/assets/")) return "public, max-age=604800, stale-while-revalidate=86400";
+  if (pathname === "/style.css" || pathname === "/app.js") return "public, max-age=86400, stale-while-revalidate=604800";
+  if (pathname === "/sitemap.xml" || pathname === "/robots.txt") return "public, max-age=3600";
+  return "public, max-age=0, must-revalidate";
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -140,6 +152,9 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    headers.set("Cache-Control", cacheControlFor(url.pathname));
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
 };

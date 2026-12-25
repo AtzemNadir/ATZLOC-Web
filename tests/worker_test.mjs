@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import worker, { detectLocale } from "../worker.js";
+import worker, { detectLocale, cacheControlFor } from "../worker.js";
+import { fingerprintDist } from "../tools/fingerprint_dist.mjs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 function makeReq(path, headers = {}) {
   return new Request(`https://atzloc.com${path}`, { headers });
@@ -89,5 +93,56 @@ assert.equal(geo.headers.get("Location"), "https://atzloc.com/hu/" + query);
 const manual = await worker.fetch(makeReq("/" + query + "&lang=en", headers), assets);
 assert.equal(manual.status, 200);
 assert.equal(await manual.text(), "EN");
+
+
+// Cache policy: fingerprinted assets immutable, HTML/data revalidate, sitemap/robots short.
+assert.equal(cacheControlFor("/assets/hashed/style.0123456789.css"), "public, max-age=31536000, immutable");
+assert.equal(cacheControlFor("/assets/logo.webp"), "public, max-age=604800, stale-while-revalidate=86400");
+assert.equal(cacheControlFor("/style.css"), "public, max-age=86400, stale-while-revalidate=604800");
+assert.equal(cacheControlFor("/app.js"), "public, max-age=86400, stale-while-revalidate=604800");
+assert.equal(cacheControlFor("/sitemap.xml"), "public, max-age=3600");
+assert.equal(cacheControlFor("/robots.txt"), "public, max-age=3600");
+assert.equal(cacheControlFor("/"), "public, max-age=0, must-revalidate");
+assert.equal(cacheControlFor("/hu/"), "public, max-age=0, must-revalidate");
+assert.equal(cacheControlFor("/development.json"), "public, max-age=0, must-revalidate");
+{
+  const res = await worker.fetch(makeReq("/?lang=en", headers), assets);
+  assert.equal(res.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+}
+
+// Fingerprinting: hashed copies, root-relative refs rewritten, absolute OG/favicon refs untouched.
+{
+  const dir = mkdtempSync(join(tmpdir(), "atzloc-fingerprint-"));
+  try {
+    mkdirSync(join(dir, "assets"), { recursive: true });
+    mkdirSync(join(dir, "hu"), { recursive: true });
+    writeFileSync(join(dir, "style.css"), "body{}");
+    writeFileSync(join(dir, "app.js"), "const img = '/assets/logo.webp';");
+    writeFileSync(join(dir, "assets/logo.webp"), "logo-bytes");
+    writeFileSync(join(dir, "assets/favicon.png"), "icon-bytes");
+    const html = '<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/favicon.png">'
+      + '<meta property="og:image" content="https://atzloc.com/assets/logo.webp">'
+      + '<img src="/assets/logo.webp"><script src="/app.js" defer></script>';
+    writeFileSync(join(dir, "index.html"), html);
+    writeFileSync(join(dir, "hu/index.html"), html);
+    const map = fingerprintDist(dir);
+    for (const [from, to] of Object.entries(map)) {
+      assert.match(to, /^\/assets\/hashed\/[a-z-]+\.[0-9a-f]{10}\.[a-z]+$/, from + " -> " + to);
+      assert.ok(existsSync(join(dir, to)), to);
+      assert.ok(existsSync(join(dir, from)), "original kept: " + from);
+    }
+    const out = readFileSync(join(dir, "index.html"), "utf8");
+    assert.ok(out.includes(`href="${map["/style.css"]}"`), out);
+    assert.ok(out.includes(`src="${map["/app.js"]}"`), out);
+    assert.ok(out.includes(`src="${map["/assets/logo.webp"]}"`), out);
+    assert.ok(out.includes('content="https://atzloc.com/assets/logo.webp"'), "OG image stays stable");
+    assert.ok(out.includes('href="/assets/favicon.png"'), "favicon stays stable");
+    const hashedApp = readFileSync(join(dir, map["/app.js"]), "utf8");
+    assert.ok(hashedApp.includes(map["/assets/logo.webp"]), "app.js image ref rewritten before hashing");
+    assert.equal(readFileSync(join(dir, "hu/index.html"), "utf8"), out);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 console.log("PASS worker_test: locale detection, canonical redirects, query preservation and manual override");
