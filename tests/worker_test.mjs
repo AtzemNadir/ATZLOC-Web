@@ -106,7 +106,7 @@ assert.equal(cacheControlFor("/"), "public, max-age=0, must-revalidate");
 assert.equal(cacheControlFor("/hu/"), "public, max-age=0, must-revalidate");
 assert.equal(cacheControlFor("/development.json"), "public, max-age=0, must-revalidate");
 {
-  const res = await worker.fetch(makeReq("/hu/index.html", headers), assets);
+  const res = await worker.fetch(makeReq("/?lang=en", headers), assets);
   assert.equal(res.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
 }
 
