@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import worker, { detectLocale, cacheControlFor } from "../worker.js";
+import worker, { detectLocale, cacheControlFor, resolveReleaseKey } from "../worker.js";
 import { fingerprintDist } from "../tools/fingerprint_dist.mjs";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -145,4 +145,56 @@ assert.equal(cacheControlFor("/development.json"), "public, max-age=0, must-reva
   }
 }
 
-console.log("PASS worker_test: locale detection, canonical redirects, query preservation and manual override");
+// Releases and R2 bucket serving: latest.json, resources.json, /releases/*, and path traversal guard.
+{
+  const fakeObjects = new Map([
+    ["latest.json", { body: '{"verzio":"0.2.0"}', httpEtag: '"etag-latest"', customMetadata: { sha256: "a".repeat(64) } }],
+    ["resources.json", { body: '{"index_verzio":"2026.12"}', httpEtag: '"etag-res"' }],
+    ["releases/0.2.0/atzloc.AppImage", { body: "ELF-BIN", httpEtag: '"etag-bin"', httpMetadata: { contentType: "application/octet-stream" }, customMetadata: { sha256: "b".repeat(64) } }],
+  ]);
+  const env = {
+    RELEASES_BUCKET: {
+      async get(key) {
+        return fakeObjects.get(key) || null;
+      },
+    },
+    ASSETS: { fetch: () => new Response("NOT_EXPECTED", { status: 404 }) },
+  };
+  const rLatest = await worker.fetch(makeReq("/latest.json"), env);
+  assert.equal(rLatest.status, 200);
+  assert.equal(rLatest.headers.get("Cache-Control"), "public, max-age=60, must-revalidate");
+  assert.equal(rLatest.headers.get("X-Checksum-Sha256"), "a".repeat(64));
+  assert.equal((await rLatest.json()).verzio, "0.2.0");
+
+  const rRes = await worker.fetch(makeReq("/api/releases/resources.json"), env);
+  assert.equal(rRes.status, 200);
+  assert.equal((await rRes.json()).index_verzio, "2026.12");
+
+  const rBin = await worker.fetch(makeReq("/releases/0.2.0/atzloc.AppImage"), env);
+  assert.equal(rBin.status, 200);
+  assert.equal(rBin.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+  assert.equal(rBin.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(await rBin.text(), "ELF-BIN");
+
+  assert.equal(resolveReleaseKey("/releases/atzloc-0.2.0+1~rc1.deb").key, "releases/atzloc-0.2.0+1~rc1.deb");
+
+  // ASSETS fallback rewrites /api/releases/latest.json -> /latest.json when R2 bucket is unset
+  const fallbackRes = await worker.fetch(makeReq("/api/releases/latest.json"), {
+    ASSETS: {
+      async fetch(req) {
+        return new URL(req.url).pathname === "/latest.json" ? new Response('{"ok":true}') : new Response("MISS", { status: 404 });
+      },
+    },
+  });
+  assert.equal(fallbackRes.status, 200);
+  assert.equal((await fallbackRes.json()).ok, true);
+
+  const rMissing = await worker.fetch(makeReq("/releases/0.2.0/missing.exe"), env);
+  assert.equal(rMissing.status, 404);
+
+  const rTrav = await worker.fetch(makeReq("/releases/..%2Fsecret.txt"), env);
+  assert.equal(rTrav.status, 400);
+  assert.equal(resolveReleaseKey("/releases/foo/../bar").error, "bad_path");
+}
+
+console.log("PASS worker_test: locale detection, canonical redirects, releases R2 endpoints and manual override");

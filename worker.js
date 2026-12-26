@@ -85,10 +85,32 @@ export function detectLocale(request) {
 // Direct asset hits get the same policy from _headers; this covers Worker-first paths.
 export function cacheControlFor(pathname) {
   if (pathname.startsWith("/assets/hashed/")) return "public, max-age=31536000, immutable";
+  if (pathname.startsWith("/releases/")) return "public, max-age=31536000, immutable";
+  if (pathname === "/latest.json" || pathname === "/resources.json" || pathname.startsWith("/api/releases/")) {
+    return "public, max-age=60, must-revalidate";
+  }
   if (pathname.startsWith("/assets/")) return "public, max-age=604800, stale-while-revalidate=86400";
   if (pathname === "/style.css" || pathname === "/app.js") return "public, max-age=86400, stale-while-revalidate=604800";
   if (pathname === "/sitemap.xml" || pathname === "/robots.txt") return "public, max-age=3600";
   return "public, max-age=0, must-revalidate";
+}
+
+const RELEASE_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9._+/~-]{0,180}$/;
+
+export function resolveReleaseKey(pathname) {
+  if (pathname === "/latest.json" || pathname === "/api/releases/latest.json") return { key: "latest.json", kind: "manifest" };
+  if (pathname === "/resources.json" || pathname === "/api/releases/resources.json") return { key: "resources.json", kind: "manifest" };
+  if (!pathname.startsWith("/releases/")) return null;
+  let rel = "";
+  try {
+    rel = decodeURIComponent(pathname.slice("/releases/".length));
+  } catch {
+    return { error: "bad_path" };
+  }
+  if (!rel || rel.includes("..") || rel.includes("\\") || rel.includes("//") || !RELEASE_KEY_RE.test(rel)) {
+    return { error: "bad_path" };
+  }
+  return { key: `releases/${rel}`, kind: "binary" };
 }
 
 export default {
@@ -104,6 +126,56 @@ export default {
           "Cache-Control": "no-store",
           ...(info.country ? { "X-Country": info.country } : {}),
         },
+      });
+    }
+
+    const releaseTarget = resolveReleaseKey(url.pathname);
+    if (releaseTarget) {
+      if (releaseTarget.error) {
+        return new Response(JSON.stringify({ error: releaseTarget.error }), {
+          status: 400,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+          status: 405,
+          headers: { "Content-Type": "application/json; charset=utf-8", Allow: "GET, HEAD" },
+        });
+      }
+      if (env && env.RELEASES_BUCKET && typeof env.RELEASES_BUCKET.get === "function") {
+        const obj = await env.RELEASES_BUCKET.get(releaseTarget.key);
+        if (!obj) {
+          return new Response(JSON.stringify({ error: "not_found", key: releaseTarget.key }), {
+            status: 404,
+            headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+          });
+        }
+        const headers = new Headers({
+          "Cache-Control": cacheControlFor(url.pathname),
+          "X-Content-Type-Options": "nosniff",
+          "Content-Type":
+            releaseTarget.kind === "manifest"
+              ? "application/json; charset=utf-8"
+              : (obj.httpMetadata?.contentType || "application/octet-stream"),
+        });
+        if (obj.httpEtag) headers.set("ETag", obj.httpEtag);
+        if (obj.customMetadata?.sha256) headers.set("X-Checksum-Sha256", obj.customMetadata.sha256);
+        return new Response(request.method === "HEAD" ? null : obj.body, { status: 200, headers });
+      }
+      if (releaseTarget.kind === "manifest" && env && env.ASSETS) {
+        const assetUrl = new URL("/" + releaseTarget.key, url.origin);
+        const assetRes = await env.ASSETS.fetch(new Request(assetUrl, request));
+        if (assetRes.status === 200) {
+          const headers = new Headers(assetRes.headers);
+          headers.set("Cache-Control", cacheControlFor(url.pathname));
+          headers.set("X-Content-Type-Options", "nosniff");
+          return new Response(assetRes.body, { status: 200, headers });
+        }
+      }
+      return new Response(JSON.stringify({ error: "release_bucket_unavailable", key: releaseTarget.key }), {
+        status: 404,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
       });
     }
 
