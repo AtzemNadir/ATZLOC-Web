@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-26",
   "current": "native-app-validation",
   "roadmap": [
     {
@@ -59,8 +59,8 @@
         "hu": "Játékmotorok, áruházak és nyelvek"
       },
       "description": {
-        "en": "First step done: game selection now also recognises Steam, Epic Games and GOG libraries, and the catalogue of formats and target languages has been extended. Each new format or platform is still supported only after it has been checked on real files.",
-        "hu": "Az első lépés kész: a játékválasztó már a Steam, az Epic Games és a GOG könyvtárait is felismeri, és bővült a formátumok és célnyelvek katalógusa. Új formátum vagy platform továbbra is csak valódi fájlokon végzett ellenőrzés után számít támogatottnak."
+        "en": "Built-in format adapters now cover Unreal LOCRES, Unity, Godot, Ren'Py, CRIWARE, Void, RGG, 4A Engine, Source VPK/KeyValues, Clausewitz YAML, RPG Maker MV/MZ JSON, Creation Engine binary strings tables and structured text tables (with open external tool integration for Unreal PAK/IoStore), alongside read-only library detection for Steam, Epic Games, GOG, Xbox/MS Store, EA App, Ubisoft Connect, itch.io, Battle.net, Lutris and Bottles. Live in-game verification across further titles continues.",
+        "hu": "A beépített formátumadapterek már lefedik az Unreal LOCRES, Unity, Godot, Ren'Py, CRIWARE, Void, RGG, 4A Engine, Source VPK/KeyValues, Clausewitz YAML, RPG Maker MV/MZ JSON, Creation Engine bináris strings táblák és szövegtáblák formátumait (Unreal PAK/IoStore nyílt külső eszközökkel), valamint csak olvasó felismerést adnak a Steam, Epic Games, GOG, Xbox/MS Store, EA App, Ubisoft Connect, itch.io, Battle.net, Lutris és Bottles könyvtárakhoz. A további valós játékbeli ellenőrzések folytatódnak."
       }
     },
     {
